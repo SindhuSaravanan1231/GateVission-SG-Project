@@ -1,0 +1,11 @@
+C:\Project\GateVision\GateVision.Services\bin\Debug\net8.0\GateVision.Services.deps.json
+C:\Project\GateVision\GateVision.Services\bin\Debug\net8.0\GateVision.Services.dll
+C:\Project\GateVision\GateVision.Services\bin\Debug\net8.0\GateVision.Services.pdb
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\GateVision.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\GateVision.Services.AssemblyInfoInputs.cache
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\GateVision.Services.AssemblyInfo.cs
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\GateVision.Services.csproj.CoreCompileInputs.cache
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\GateVision.Services.dll
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\refint\GateVision.Services.dll
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\GateVision.Services.pdb
+C:\Project\GateVision\GateVision.Services\obj\Debug\net8.0\ref\GateVision.Services.dll
