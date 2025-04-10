@@ -1,0 +1,24 @@
+<mat-card class="ms-5">
+<nav class="navbar navbar-expand-lg navbar-white bg-light" class="col-12">
+  <div class="container">
+    <button mat-icon-button aria-label="Notification">
+      <img src="./../../assets/image/Notification logo.png" alt="Notification Icon" class="icon-img" />
+    </button>
+    <div>
+      <button class="language-button" (click)="changeLanguage('en')">
+        <img src="./../../assets/image/USA flag.png" class="language-img" alt="USA Flag">
+        EN
+      </button>
+    </div>
+    <div>
+      <h1 class="name">{{ name }}</h1>
+    </div>
+    <div>
+      <button (click)="logout()" class="logout-button">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+
+  </div>
+</nav>
+</mat-card>

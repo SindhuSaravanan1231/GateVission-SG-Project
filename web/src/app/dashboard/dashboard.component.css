@@ -1,0 +1,994 @@
+.card-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  position: relative;
+  overflow: hidden; 
+  padding: 10px;
+  margin-top: -14px;
+  display: flex;
+  align-items: center;
+}
+
+.cards-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  display: flex;
+  overflow-x: hidden; /* hide scrollbar */
+  scroll-behavior: smooth;
+  gap: 12px;
+  margin-left: 13px;
+}
+
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  
+}
+
+.arrow-btn.left {
+  left: 0;
+}
+
+.arrow-btn.right {
+  right: 0;
+}
+
+.edit-time-container {
+  display: flex;
+  justify-content: space-between;  
+  width: 100%;  
+  padding: 5px 10px; 
+}
+
+/* .card {
+  width: 280px;
+  height: 160px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 15px;
+  padding: 10px;
+  transition: transform 0.3s;
+  border: 1px solid #bfbfbf;
+} */
+
+
+.card {
+  width: 250px;   /* or any value that suits your layout */
+  height: 160px;  /* fixed height */
+  margin-right: 12px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #bfbfbf;
+
+  flex: 0 0 230px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.edit-time {
+  font-size: 10px;
+  text-align: right;
+  margin-bottom: 10px; 
+  padding-right: 10px; 
+  margin: -25px 0 12px;
+ 
+}
+
+.header {
+  font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    padding: 4px;
+}
+
+.mat-mdc-card-header {
+  padding: 0px !important; 
+}
+
+.gate-stage-class {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 5px;
+}
+
+.mat-mdc-card-content {
+   display: block;
+   padding: 0px ;
+   margin-left: 5px;
+}
+
+.mat-mdc-card-content:first-child {
+  padding-top: 0px;
+}
+
+.stage-button {
+  background-color: #6200ea;
+  color: white;
+  border: none;
+  font-size: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+  width:auto;
+  height: auto;
+  text-align: center;
+  margin-bottom: 3px;
+}
+
+.stage-button:hover {
+  background-color: #3700b3;
+}
+
+.gate-stage-container {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  margin-top: 5px;
+}
+
+.gate-stage {
+  font-size: 12px;
+  font-weight: bold;
+  color: #666;
+  text-align: left;
+  margin-left: 10px;
+}
+
+.progress-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  margin-right: 6px;
+  margin-bottom: 12px;
+}
+
+.outer {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 6px;
+  margin-bottom: 12px;
+}
+
+.inner {
+  width: 40px;
+  height: 43px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-count {
+  font-size: 7px;
+  font-weight: bold;
+  color: black;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  margin-top: 10px;
+  font-weight: 500;
+  justify-content: center;
+  text-align: center;
+}
+
+.progress-count .number {
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: -10px;
+}
+
+.headings {
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+  margin-left: 20px;
+  font-weight: 100;
+  margin-bottom: 20px;
+  
+}
+
+.top {
+  display: flex;
+  align-items: center; 
+  gap: 15px; 
+  width: fit-content; 
+}
+
+.project-count-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: #1B55F5;
+  color: white;
+  font-size: 12px; 
+  font-weight: bold;
+  border-radius: 50%;
+  text-align: center;
+  margin: 0;
+  padding: 5px; 
+  margin-bottom: 11px;
+}
+
+.name-create{
+  height: 35px !important;
+ margin-left: 1%;
+}
+
+.welcome {
+  margin-top: 20px;
+  align-items:center; 
+  justify-content: flex-start; 
+  height: 36px;
+ color: linear-gradient(to right, #0386AE, #ED0530) !important;
+}
+
+.welcome-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  font-size: 20px;
+  width: 100%;
+  height: 40px;
+  margin-top: 10px;
+  padding: 10px; 
+}
+
+.welcome-card span {
+  margin-right: auto; 
+}
+
+.button2 {
+  background-color: #1a1aff; 
+  color: white; 
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  width: 140px;
+  height: 35px;
+  cursor: pointer;
+  display: flex;
+  align-items:first baseline;
+  justify-content: center;
+  gap: 10px; 
+  margin-top: 2px;
+}
+
+.button2 mat-icon {
+  font-size: 20px; 
+  padding-bottom: 10px;
+}
+
+.l{
+  line-height: 1.2;
+}
+
+.button2{
+  padding-bottom: 10px;
+}
+
+.cardcls{
+  margin: 15px ;
+  margin-top: 27px;
+ 
+  /* margin-bottom: 5px; */
+}
+
+.headcls{
+  font-size: 30px;
+  height: 280px;
+  width: 134%;
+  font-weight: 500;
+}
+
+.mat-typography h1 {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 10px;
+  font-family: Roboto, sans-serif;
+  letter-spacing: normal;
+  margin: -1px 0 8px;
+}
+
+.headcls {
+  transform: scale(0.75);
+  transform-origin: top left;  
+}
+
+.create {
+  display: inline-flex; 
+  align-items: center;  
+  background-color: #3333ff !important;
+  color: white !important;
+  margin-left: 0px !important;
+  border-radius: 6px !important;
+  width: 165px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  float: right;
+  margin-top: -9px;
+  margin-right: 33px;
+  padding: 5px 10px;  
+}
+
+.headcls span{
+  font-size: 30px;
+  color:linear-gradient(to right, #0386AE, #ED0530);
+  background: linear-gradient(to right, #0386AE, #ED0530);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: -08px;
+  height: 49px;
+  font-weight: 500;
+}
+
+.logo-container {
+  width: 25px;  
+  height: 30px;
+  border-radius: 50%;  
+  overflow: hidden; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  width: 100%; 
+  height: 100%;
+  object-fit: cover;  
+}
+
+
+
+/* graph */
+
+
+
+.container5 {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight:500;
+}
+
+.manager-name {
+  font-weight: 500;
+  font-size: 20px;
+  margin-top: 5px;
+  color: #555;
+}
+
+.calendar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* margin-top: 12px; */
+  height: 20px !important;
+        width: 160px;
+        margin-bottom: 68px; border: 1px solid   #e6ffff;
+  border:none;
+  border-color: white;
+  background-color: white !important;
+}
+
+
+
+.cal {
+  width: 150px;
+  height: 36px;
+  /* padding: 4px 10px; */
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  /* border: 1px solid #ccc; */
+  border-radius: 4px;
+  outline: none;
+  border: none;
+  background-color: #fff;
+  /* color: #333; */
+}
+
+/* Optional: Style the calendar when focused */
+.cal:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 2px #007bff;
+}
+
+
+.grid {
+  display: flex;
+  margin-top: 5px;
+}
+
+.week-labels {
+  display: flex;
+  flex-direction: column;
+  margin-right: 20px;
+  font-weight: bold;
+  gap: 14px;
+  font-size: 19px;
+  margin-top: -38px;
+ 
+}
+
+.employee-columns {
+  display: flex;
+ 
+}
+
+.employee-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  max-width: 120px;
+}
+
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin: 8px;
+}
+
+.red {
+  background-color: #e74c3c;
+}
+
+.orange {
+  background-color: #f39c12;
+}
+
+.green {
+  background-color: #27ae60;
+}
+
+.employee-name {
+  margin-top: 8px;
+  font-size: 14px;
+  
+}
+
+.border-employee{
+  border-top: 1px solid;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+ 
+}
+
+.graph-header{
+  width: 60%;
+  margin-left: 16px;
+  border-radius: 4px;
+  
+  
+}
+
+
+.red-box{
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin: 8px;
+  background-color: #e74c3c;
+}
+
+.orangebox{
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin: 8px;
+  background-color: #f39c12;
+}
+
+.greenbox{
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin: 8px;
+  background-color: #27ae60;
+}
+
+.emp-name{
+  padding: 5px;
+    width: 104px;
+    text-align: center;
+}
+
+.scroll-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -18px;
+}
+
+.scrollable {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  width: 481px;
+}
+.arrow {
+  background-color: #fff;
+  border:none;
+  padding: 4px 10px;
+  font-size: 20px;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.arrow.left {
+  margin-top: 185px;
+}
+
+.arrow.right {
+  margin-top: 185px;
+}
+
+.arrow:disabled {
+
+  cursor: not-allowed;
+}
+
+
+.week-labels-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.month-arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  font-size: 24px;
+}
+
+.month-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+.donut-wrapper {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  height: 360px;
+}
+
+.project-summary {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot1 {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot1.orange {
+  background-color: #f90;
+}
+
+.dot1.blue {
+  background-color: #0066ff;
+}
+
+.donut-chart {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+}
+
+.circular-chart {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #eee;
+  stroke-width: 3.8;
+}
+
+.circle {
+  fill: none;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.circle.hold {
+  stroke: #f90;
+}
+
+.circle.progress {
+  stroke: #0066ff;
+}
+
+.center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: 20px;
+  
+}
+
+.center-text .count {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.dashboard-row {
+  display: flex;
+  gap: 20px; /* space between the cards */
+  align-items: flex-start;
+  flex-wrap: wrap; /* optional: handles responsiveness */
+}
+
+.engagement-card {
+  flex: 1 1 70%; /* Takes up 70% of width */
+}
+
+.donut-card {
+  flex: 1 1 30%; /* Takes up 30% of width */
+ 
+
+}
+
+.overall-circle{
+  width: 36.6%;
+  height: 400px;
+}
+
+.custom-month-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  /* padding: 4px 12px; */
+  border-radius: 4px;
+}
+
+.month-label {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.month-arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.month-only-picker .mat-calendar-body-cell-content {
+  pointer-events: none; /* disables selecting date cells */
+}
+
+.month-only-picker .mat-calendar-body-label {
+  display: none !important;
+}
+
+.mat-calendar .mat-calendar-actions button {
+  color: #d81b60 !important;
+}
+
+.mat-calendar .mat-calendar-actions button span {
+  font-size: 14px;
+}
+
+.mat-calendar .mat-calendar-actions button:first-child span::after {
+  content: 'This Month';
+  display: inline;
+  position: relative;
+  left: -40px;
+  color: #d81b60;
+}
+
+.mat-calendar .mat-calendar-actions button:first-child span::before {
+  content: '';
+  display: none;
+}
+
+::ng-deep .month-only-picker .mat-calendar-body {
+  pointer-events: none;
+}
+
+::ng-deep .month-only-picker .mat-calendar-body-cell-content {
+  pointer-events: auto;
+}
+
+/* Hide date cells */
+.month-only-picker .mat-calendar-body-cell-content {
+  pointer-events: none;
+}
+
+/* Replace "Today" with "This Month" */
+
+
+.grid {
+  position: relative;
+  display: flex;
+}
+
+/* Y-axis line */
+.grid::before {
+  content: '';
+  position: absolute;
+  left: 110px; /* Adjust this to align exactly where your week labels end */
+  top: 0;
+  height: 171px;
+  bottom: 100px;
+  width: 1px;
+  background-color: #bfbfbf; /* Light gray, change as needed */
+  z-index: 1;
+}
+
+
+/* Remove borders and enhance visibility */
+.calendar-wrapper .mat-form-field-appearance-outline .mat-form-field-outline {
+  display: none;
+  background-color: #f9f9f9;
+}
+
+.calendar-wrapper .mat-form-field-appearance-outline {
+  background-color: #f9f9f9;
+
+
+}
+
+.calendar-wrapper .mat-form-field-infix {
+  border: none !important;
+}
+
+
+/* Remove padding inside form field */
+.custom-datepicker .mat-form-field-flex {
+  padding: 0 !important;
+  background: none !important;
+}
+
+/* Inline styling for p + input + icon */
+/* .inline-calendar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+} */
+
+/* Month-Year text */
+#month-year {
+  margin: 0;
+  font-weight: 500;
+  font-size: 16px;
+  color: #333;
+  margin-left: -25px;
+}
+
+
+/* Input cleanup */
+.custom-datepicker .mat-input-element {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  height: 36px;
+  width: 0; /* or hide entirely if not needed visually */
+  opacity: 0; /* hide visually but keep functional */
+}
+
+
+.inline-label{
+  height: 50px;
+}
+/* 
+.month-current{
+
+  margin-top: 23px !important;
+  font-size: 18px !important;
+} */
+
+.custom-datepicker{
+  height: 50px;
+  width: 160px;
+}
+
+
+.calendar-wrapper .mat-form-field-appearance-outline .mat-form-field-outline,
+.calendar-wrapper .mat-form-field-wrapper,
+.calendar-wrapper .mat-form-field-flex {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: white;
+  /* padding: 0 !important; */
+}
+
+.calendar-wrapper .mat-form-field {
+  background-color: white !important;
+  border-radius: 4px;
+}
+
+
+.calendar-wrapper .mat-form-field-underline {
+  display: none !important;
+}
+
+
+
+
+/* new */
+.custom-calendar-trigger {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  font-size: 16px;
+  color: #333;
+  gap: 8px;
+  background-color: white !important;
+}
+
+
+.month-current {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* .custom-calendar-trigger mat-icon {
+  font-size: 20px;
+  color: #333;
+} */
+
+/* .calendar-icon-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+} */
+/* 
+.custom-datepicker {
+  position: relative;
+} */
+
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 50px !important;
+  flex: auto !important;
+  width: 100% !important;
+}
+
+::ng-deep .center-screen-datepicker .mat-datepicker-content {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 1000 !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+}
+
+/* .mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+  
+} */
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: transparent !important;
+}
+
+
+::ng-deep .mat-mdc-form-field-focus-overlay {
+  background-color: transparent !important;
+}
+
+
+::ng-deep .mdc-text-field--filled {
+  --mdc-filled-text-field-active-indicator-height: 0px !important;
+}
+
+.arrow-btn.left {
+  margin-left: -9px;
+}
+
+.arrow-btn.right {
+  margin-right: -12px;
+}
+
+
+.cards-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+
+  scroll-behavior: smooth;
+}
+
+
+.calendar{
+  background-color: white;
+  margin-top: 20px;
+  border: none;
+}
+
+::ng-deep .custom-form-field .mat-form-field-outline {
+  border-color: #1976d2 !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-label {
+  color: #1976d2 !important;
+}
+
+::ng-deep .custom-form-field .mat-input-element {
+  padding: 6px !important;
+}

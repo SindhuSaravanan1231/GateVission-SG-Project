@@ -1,0 +1,36 @@
+<div class="side-nav-bar">
+ <mat-card class="card" >
+<mat-sidenav-container class="sidenav-container" >
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-card class="image-logo">
+      <div class="logo">
+        <img src="./../../assets/image/Logo-frame.png" alt="Logo">
+      </div></mat-card>
+    <div class="sidebar-card">
+      <mat-nav-list>
+        <button class="sidebar-button" routerLink="/dashboard" routerLinkActive="active">
+          <mat-icon class="icon">dashboard</mat-icon> Dashboard
+        </button>
+
+        <button class="sidebar-button" routerLink="/template" routerLinkActive="active">
+          <mat-icon class="icon">description</mat-icon> Projects
+        </button>
+
+        <button class="sidebar-button" routerLink="/project" routerLinkActive="active">
+          <mat-icon class="icon">work</mat-icon> Templates
+        </button>
+
+        <button class="sidebar-button" routerLink="/admin" routerLinkActive="active">
+          <mat-icon class="icon">admin_panel_settings</mat-icon> Admin
+        </button>
+
+        <button class="sidebar-button" routerLink="/settings" routerLinkActive="active">
+          <mat-icon class="icon">settings</mat-icon> Settings
+        </button>
+      </mat-nav-list>
+    </div> 
+
+  </mat-sidenav> 
+</mat-sidenav-container>
+</mat-card> 
+</div>

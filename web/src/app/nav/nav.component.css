@@ -1,0 +1,91 @@
+.ms-5{
+  margin-left: 20px;
+  width: 100%;
+  margin-left: 30px;
+  border:2px solid #f2f2f2;
+  border-bottom: none;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  justify-content: flex-end; 
+  gap: 40px; 
+  padding: 0;
+  margin-left: 0;
+overflow: hidden;
+}
+
+.col-12 {
+  flex: 0 0 auto;
+  width: 98%;
+  padding: 0 !important;
+margin-left:10px;
+border-bottom: none;
+}
+
+.language-img {
+  width: 20px;  
+  height: 20px;
+  border-radius: 50%; 
+  object-fit: cover;
+  margin-right: 5px;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: none;
+  color: black;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: 100;
+ border: 2px  solid #d9d9d9;
+  cursor: pointer;
+}
+
+
+.name {
+  font-size: 15px !important;
+  margin-left: 0; 
+  margin-top:12px;
+  }
+
+
+.notification-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.notification-icon {
+  font-size: 20px;
+  color: #737373;
+  background-color: white;
+  border-radius: 50%;
+  padding: 5px;
+}
+
+
+.logout-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.logout-button mat-icon {
+  font-size: 24px;
+  color: red;
+}
+
+
+

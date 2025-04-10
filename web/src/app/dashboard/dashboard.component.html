@@ -1,0 +1,226 @@
+ <div class="headcls" >
+  <div class="dash">
+  <div class="name-create"><br>
+  <span class="welcome">Welcome to Gate Vision! {{name}}</span>
+  <button mat-raised-button class="create">
+  <mat-icon>add</mat-icon>create
+   </button> 
+  </div>
+  
+  <mat-card class="cardcls">
+    <div class="headings" class="p-4 " style="margin-bottom: -15px; margin-top: -15px;">
+    <div class="top">
+      <h1>Projects</h1>
+      <p class="project-count-circle">0{{ projects.length }}</p>
+    </div>
+   <div scroll-wrapper>
+    <div class="card-container">
+      <button *ngIf="projects.length > 5" class="arrow-btn left" (click)="scrollLeft()">&#10094;</button>
+     <div #scrollWrapper class="cards-wrapper">
+      <mat-card class="card" *ngFor="let project of projects">
+        <mat-card-content class="edit-time-container">
+          <div class="logo-container">
+            <img src="./../../assets/image/SG WLO.png" alt="Logo" class="logo-img">
+          </div>
+          <p class="edit-time">{{ project.Edittime }}</p>
+        </mat-card-content>
+       
+        <mat-card-header>
+          <mat-card-title class="header">{{ project.name }}</mat-card-title>
+        </mat-card-header>
+          
+        <mat-card-content class="gate-stage-class">
+          <button class="stage-button" [ngStyle]="getStageStyle(project.stage)">
+            {{ project.stage }}
+          </button>
+        </mat-card-content>
+
+        <mat-card-content class="gate-stage-container">
+          <p class="gate-stage"><span class="progress-show">0{{ project.progress }}</span>/0{{ project.max }}</p>
+          <div class="progress-circle">
+            <div class="outer" [ngStyle]="{'background': getProgressStyle(project.progress, project.max)}">
+              <div class="inner">
+                <div class="progress-count">Total Gates 
+                  <p class="number">0{{ project.progress }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+      <button *ngIf="projects.length > 5" class="arrow-btn right" (click)="scrollRight()">&#10095;</button>
+    </div>
+    </div>
+
+  </div>
+  </mat-card>
+
+  
+</div>
+<div class="dashboard-row" style="background-color: #f2f2f2;">
+<div class="graph-header">
+  <mat-card class="engagement-card">
+    <div class="container5">
+      <div class="header-row">
+        <div>
+          <h3 class="title">Employee Engagement</h3>
+          <p class="manager-name">{{ managerName }}</p>
+        </div>  
+        <div class="">
+          <!-- <div class="calendar-wrapper">
+            <div class="custom-calendar-trigger" (click)="picker.open()">
+              <p class="month-current">{{ getDisplayValue() }}</p>
+              <mat-icon>calendar_today</mat-icon>
+            </div>
+          
+            <input
+              matInput
+              [matDatepicker]="picker"
+              [value]="getDisplayValue()"
+              readonly
+              hidden
+            />
+            <mat-datepicker
+              #picker
+              startView="multi-year"
+              (monthSelected)="chosenMonthHandler($event, picker)"
+              panelClass="month-picker"
+              [startAt]="selectedMonth"
+            ></mat-datepicker>
+          </div> -->
+          <!-- dashboard.component.html -->
+<div class="calendar-wrapper">
+  <mat-form-field class="calendar">
+    <div class="custom-calendar-trigger custom-datepicker" (click)="picker.open()">
+      <p id="month-year" class="month-current">{{ getDisplayValue() }}</p>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [value]="getDisplayValue()"
+        readonly
+        hidden
+      />
+    </div>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker
+  #picker
+  panelClass="center-screen-datepicker"
+  startView="year"
+  (monthSelected)="chosenMonthHandler($event, picker)"
+  [startAt]="selectedMonth"
+  (yearSelected)="chosenYearHandler($event)"
+></mat-datepicker>
+
+  </mat-form-field>
+</div>
+
+      </div>
+        
+        
+        <div class="legend">
+          <div class="legend-item">Task &gt; 10 Hours <a class="red-box"></a></div>
+          <div class="legend-item" style="margin-left: -18px;">
+            Task &gt; 30-10 Hours <a class="orangebox"></a>
+          </div>
+          <div class="legend-item">Task &lt; 30 Hours <a class="greenbox"></a></div>
+        </div>
+      </div>
+  
+      <div style="margin-left: 30px;">
+        <div class="grid">
+          <div class="week-labels">
+            <button class="month-arrow up" (click)="changeMonth(1)">
+              <mat-icon>expand_less</mat-icon>
+            </button>
+            <div *ngFor="let week of weeks">{{ week }}</div>
+            <button class="month-arrow down" (click)="changeMonth(-1)">
+              <mat-icon>expand_more</mat-icon>
+            </button>
+          </div>
+  
+          <div class="scroll-wrapper">
+            <button
+              class="arrow left"
+              (click)="scrollLeft1()"
+              [disabled]="!canScrollLeft"
+            >
+              &lt;
+            </button>
+  
+            <div #employeeScroll class="employee-columns scrollable">
+              <div class="employee-column" *ngFor="let emp of employees">
+                <div
+                  *ngFor="let hour of emp.weeklyTaskHours.slice().reverse()"
+                  [ngClass]="getColorClass(hour)"
+                  class="dot"
+                ></div>
+                <div
+                  style="border-top: 1px solid; width: 100%; margin-top: 8px;"
+                >
+                  <div class="employee-name">
+                    <mat-card class="emp-name">{{ emp.name }}</mat-card>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <button
+              class="arrow right"
+              (click)="scrollRight1()"
+              [disabled]="!canScrollRight"
+            >
+              &gt;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card>
+  
+</div>
+
+<div class="overall-circle">
+  <mat-card class="donut-card">
+    <div class="donut-wrapper">
+      <div class="project-summary">
+        <div>All Project <strong>{{ total }}</strong></div>
+        <div class="legend">
+          <span class="dot1 orange"></span> Hold <strong>{{ hold }}</strong>
+        </div>
+        <div class="legend">
+          <span class="dot1 blue"></span> In Progress <strong>{{ inProgress }}</strong>
+        </div>
+      </div>
+    
+      <div class="donut-chart">
+        <svg viewBox="0 0 36 36" class="circular-chart">
+          <path class="circle-bg"
+            d="M18 2.0845
+               a 15.9155 15.9155 0 0 1 0 31.831
+               a 15.9155 15.9155 0 0 1 0 -31.831" />
+    
+          <path class="circle hold"
+            [attr.stroke-dasharray]="holdPercent + ', 100'"
+            d="M18 2.0845
+               a 15.9155 15.9155 0 0 1 0 31.831
+               a 15.9155 15.9155 0 0 1 0 -31.831" />
+    
+          <path class="circle progress"
+            [attr.stroke-dasharray]="progressPercent + ', 100'"
+            d="M18 2.0845
+               a 15.9155 15.9155 0 0 1 0 31.831
+               a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+    
+        <div class="center-text">
+          <div>Total Projects</div>
+          <div class="count">{{ total }}</div>
+        </div>
+      </div>
+    </div>
+    
+  </mat-card>
+</div>
+
+</div>

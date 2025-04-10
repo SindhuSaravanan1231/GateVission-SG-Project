@@ -1,0 +1,858 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  height: 400px; 
+  padding: 10px;
+  overflow: scroll; 
+  flex-direction: row;
+  background-color: none;
+  transform-origin: top left;
+}
+
+.person-add{
+  height: 10px;
+  width: 10px;
+}
+
+.member{
+  margin-left: 30px;
+}
+
+.row{
+margin-top:-14px;
+
+  margin-right: -15px;
+
+}
+
+.testcls{
+
+ 
+border-radius: 3px;
+
+}
+
+.left-side {
+  flex: 1;
+  max-width: 469px;
+  height: 95% !important;
+ overflow-y: scroll !important;
+ scrollbar-width: thin;
+ position:relative;
+  scrollbar-gutter: stable both-edges;
+  padding-right: 10px;
+  border-right: 2px solid #ddd;
+  width: 50% !important;
+  
+}
+
+.space{
+ height: 10px;
+ background-color: white !important;
+  width:100%; 
+}
+
+.validated-team .row {
+  margin-bottom: 10px; 
+}
+
+.left-side {
+  flex: 1;
+  overflow-y: scroll !important;
+  overflow-x:hidden !important;
+  padding-right: 10px;
+  border-right: 2px ;
+  scrollbar-gutter: stable;
+  padding-right: 10px;
+}
+
+.left-side::-webkit-scrollbar {
+  width: 8px; 
+}
+
+.left-side::-webkit-scrollbar-thumb
+ {
+  background-color: rgba(0, 0, 0, 0.3); 
+  border-radius: 10px;
+}
+
+.card-inside{
+  width:520px;
+}
+
+.left-side:empty {
+  overflow: hidden;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; 
+}
+
+.member{
+  margin-right: 30px;
+}
+
+.form-control {
+  width: 350px !important;
+  height: 30px !important;
+  margin-left: 11px;
+  font-size: 13px;
+  margin-top: -9px;
+}
+  
+.team-create{
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.header-container {
+  display: flex;
+  align-items: center; 
+  justify-content: flex-start; 
+  color: #1B55F5;
+  margin-right: 20px;
+  font-weight: bold;
+}
+
+.header-container h3 {
+  margin-right: 20px; 
+  margin-bottom: 0;
+}
+
+.teamcreation{
+  background-color: white !important;
+}
+
+.Add-Team {
+  background-color: #e6e6ff!important;
+  color:#1B55F5 !important;
+  border: none;
+  font-size: 12px !important;
+  padding: 10px 15px; 
+  font-size: 14px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  margin-left: 204px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  cursor: pointer; 
+}
+
+.Add-Team1{
+  background-color: #e6e6ff!important;
+  color:#1B55F5 !important;
+  border: none;
+  font-size: 12px !important;
+  padding: 10px 15px; 
+  font-size: 14px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  margin-left: 230px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  cursor: pointer; 
+}
+
+.team-form {
+  margin-bottom: 20px;
+   
+}
+
+.icon{
+  margin-bottom: 5px;
+}
+
+.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+  flex-grow: 1;
+  height: 20px;
+}
+
+
+.mat-tab-header .mat-tab-label {
+  background-color: transparent !important; 
+  color: black !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.plus-icon {
+  min-width: 10px !important;
+  width: 10px;
+  height: 25px;
+  padding: 7;
+  text-align: center;
+  line-height: 25px;
+  font-size: 25px;
+  border-color: #8080ff !important;
+  color: #8080ff !important;
+  margin-left: 20px;
+  cursor: pointer;
+  outline: none !important;
+  border: 2px solid blue;
+  margin-left: -5px;
+}
+
+.plus-icon1 {
+  min-width: 10px !important;
+  width: 10px;
+  height: 25px;
+  padding: 7;
+  text-align: center;
+  line-height: 25px;
+  font-size: 25px;
+  border-color: #8080ff !important;
+  color: #8080ff !important;
+  margin-left: 20px;
+  cursor: pointer;
+  outline: none !important;
+  border: 2px solid blue;
+}
+
+.button-container button {
+  margin-right: 10px;  
+}
+
+.button-container {
+  position: fixed;
+  bottom: -7px;  
+  left: 0;
+  
+  background-color: #fff;
+  padding: 10px 20px;  
+  margin-left: 238px;
+  z-index: 10;
+}
+
+mat-card {
+  border: 2px solid #f2f2f2;}
+
+
+.cancel-button {
+  width: 100px;
+  background-color: #ffe6e6 !important;
+  border-radius: 4px !important;
+  color: #ff1a1a !important;
+  height: 35px !important;
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: -2px;
+  font-size: 12px;
+}
+
+.validate-button {
+  background-color: #3333ff !important; 
+  color: white !important;
+  margin-left: 195px !important; 
+  border-radius: 6px !important;
+  width: 116px;
+  cursor: pointer;
+  background: none;
+  border:none;
+  font-size: 12px;
+}
+
+.delete-button{
+  color:red;
+}
+
+.validate-header {
+  margin-right: 30px;
+  padding-bottom: 0;
+  border-bottom: none;
+  color: #1B55F5;
+  font-size: 15px;
+}
+
+
+.Team {
+ 
+  top: 38px; 
+  left: 15px; 
+  margin-top: 40px;
+
+}
+
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 15px;
+  height: 480px;
+  padding:7px;
+  overflow-y: hidden;
+  
+}
+
+.parent-container, .container {
+  overflow: visible !important;
+}
+
+
+.teamcreation [type="text"] {
+  width: 312px !important;
+  height: 34px !important;
+margin-left:50px;
+}
+
+
+
+
+
+.Team2 {
+  position: relative !important;
+  top: -15px !important;  
+}
+
+
+  .form-control {
+    width: 332px !important;
+    height: 30px !important;
+    margin-top: -10px;
+    
+   
+  }
+
+
+  .input-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .input-error {
+    border: 2px solid red !important;
+    background-color: #ffe6e6 !important;
+  }
+
+  body, html, .container {
+    background-color: white !important;
+  }
+  .error-message {
+    color: red;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  
+    .verified-icon {
+   
+      color: #1DA1F2 !important;
+      
+      vertical-align: middle;
+      gap: 2px;
+    }
+  
+
+  
+ 
+ .validated-team row{
+  margin-left: 40px;
+
+ }
+  
+
+
+  
+.submit-button{
+  background-color: #04AA6D;
+  border: none;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  width: 77px;
+  height:31px;
+  margin-top:-85px;
+  border-radius: 8px;
+  border-top:2px solid #add;
+  font-size: 13px;
+  margin-left: auto;
+  }
+
+
+.validate-submit-card {
+  display: flex;
+  height: 60px !important;
+  justify-content: space-between;
+  margin-right:12px;
+  width:50%;
+  
+
+}
+
+
+
+
+
+.validate-submit-card mat-card-header {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+ 
+}
+
+.edit-button{
+  width: 10px;
+  height:10px;
+}
+
+
+
+  .right-side-card .mat-card-content {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+ .col-8{
+  gap: 10px;
+ }
+  ::ng-deep .mat-mdc-tab-group {
+    --mdc-secondary-navigation-tab-container-height: 37px !important;
+  }
+  
+  ::ng-deep .mat-mdc-tab-header {
+    height: 37px !important;  
+    min-height: 37px !important;
+    border: 2px solid #d9d9d9;
+    border-radius: 6px;
+    background-color: white;
+    width: 100%;
+    margin-top: 5px;
+  
+  }
+  
+  ::ng-deep .mat-mdc-tab-group .mat-mdc-tab {
+    height: 37px !important;  
+    min-height: 37px !important;
+    line-height: 37px !important; 
+    font-size: 14px !important;
+  }
+
+  .button-group {
+    display: flex;
+    gap: 8px; 
+    align-items: center;
+  }
+  
+
+
+  .plus-circle {
+    width: 40px;
+    height: 40px;
+   
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid blue; 
+    align-items: center;  display: flex;
+    justify-content: center;border: 2px solid blue;
+    font-size: 14px;
+    color: blue; }
+
+
+.right-side-container {
+  width: 100% !important; 
+  max-width: 50%;
+  height: 652px;
+  margin-left: 25px;
+  gap:5px;
+
+}
+
+.keyboard_arrow_down{
+  margin-right: 200px;
+}
+
+
+.right-side-card .mat-card-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1B55F5;
+  text-align: center;
+}
+
+
+.right-side-card .mat-card-content,
+.validate-submit-card .mat-card-content {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.validate-submit-card{
+  height:70px;
+  overflow: hidden;
+  margin-right: 40px;
+  border-bottom-right-radius: 0%;
+  border-bottom-left-radius: 0%;
+}
+
+.right-side-card{
+  height:200px !important;
+  overflow-y: auto !important;
+  width:550px;
+}
+
+.left-side::-webkit-scrollbar {
+  width: 12px;
+  margin-right: 10px;
+}
+
+.left-side::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.5); 
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.left-side::-webkit-scrollbar-track{
+  background: black;
+}
+
+.right-side-card::-webkit-scrollbar {
+  width: 12px; 
+}
+
+.right-side-card::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3); 
+  border-radius: 4px;
+}
+
+
+.second-card{
+  width: 113.4%;
+  height:60%;
+  top:1px;
+  padding-top: 0px;
+  border-top-right-radius: 0%;
+  border-top-left-radius: 0%;
+  border-top: 1px solid white;
+}
+.add-buttonn{
+  width: 50px;
+}
+
+.template-active input[type="text"] {
+  margin-top: -10px !important;
+}
+
+
+
+.template-show{
+  width: 107%;
+  height: 407px;
+    margin-top:1px;
+ overflow-y:auto;
+ border-top-right-radius: 0%;
+ border-top-left-radius: 0%;
+ border-top: 1px solid white;
+}
+
+
+.inputbox{
+  margin-left: 27px;
+  width: 316px !important;
+  height: 30px !important;
+  margin-top: 8px;
+  margin-right: 20px;
+  border-radius: 4px;
+  border-color: none;
+  font-size: 11px;
+}
+
+.template,.criterion,.goal,.gate{
+  width:316px ;
+  height: 28px;
+  border-radius: 4px;
+  margin-top: -5px;
+  margin-bottom: 1px;
+  border: 2px solid #bfbfbf; 
+  font-size: 13px;
+}
+
+.vt-name{
+  font-size: 13px
+}
+
+.description {
+  height: 60px;
+  width: 316px;
+  border-radius: 4px;
+  margin-top: 4px;
+  margin-bottom: -7px;
+  padding: 8px;
+  resize: none; 
+  overflow-y: auto; 
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.input-above{
+  margin-top: 7px;
+ width: 103px;
+ height:13px;
+ font-size: 13px;
+}
+
+.toggle-arrow{
+
+  color:grey;
+  margin-left: auto; 
+  transition: transform 0.3s ease-in-out;
+
+}
+
+.gate-mat-right{
+  align-items: center;
+  margin-top: -17px;
+  align-items: left;
+  height: 50px;
+}
+
+
+.goal-text {
+  color:  #FF793F;
+  font-weight: bold;
+  margin-left: 13px;
+  font-size: 15px;
+}
+
+.des-mat{
+  margin-left: 50%;
+}
+
+
+.criteria-container {
+  display: grid;
+  grid-template-columns: 50% 50%; 
+  width: 100%;
+  padding: 4px 0;
+}
+
+
+.gate-card{
+  margin-top:10px;
+  padding-top: 0px;
+  border: 2px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.criterion-box, .description-box {
+
+  overflow-wrap: break-word;
+  white-space: pre-wrap; 
+  min-height: 100%; 
+}
+
+.criterion-box {
+  background-color: #f9f9f9; 
+  
+  font-size: 15px;
+}
+
+.description-box {
+  background-color: #fff;
+}
+
+
+
+
+::ng-deep .mat-tab-label {
+  background-color: #d1d1d1 !important; 
+  color: #333 !important;
+  font-weight: bold;
+  transition: background-color 0.3s ease-in-out;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+::ng-deep .mat-tab-body {
+  border-radius: 0;
+}
+
+
+
+
+::ng-deep .mat-tab-header {
+  background-color:  #f5f5f5 !important;
+  border-radius: 8px 8px 0 0;
+  padding: 4px 0;
+}
+
+
+
+
+
+
+
+.mat-tab-label {
+  transition: background-color 0.3s ease;
+}
+
+
+.v{
+
+  margin-left: 5px;
+  background-color: white;
+}
+
+
+
+
+
+
+
+
+.vt-name{
+  font-size: 11px;
+}
+
+.mdc-form-field>label{
+  font-size: 13px
+}
+
+
+.gate-mat-right{
+  font-size: 13px;
+}
+
+
+::ng-deep .mat-tab-label {
+  border: 2px solid #007BFF; 
+  border-radius: 5px 5px 0 0; 
+  padding: 10px 20px;
+  background-color: #f1f1f1
+}
+
+
+.mat-tab-group {
+  background-color: #f5f5f5; }
+
+.mat-tab-header {
+  display: flex;
+  justify-content: space-around; 
+  border-bottom: 2px solid #007BFF; 
+
+}
+
+.mat-tab-label {
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.tab-content {
+  padding: 20px;
+  background-color: white;
+  border-radius: 0 0 5px 5px; 
+}
+
+.tab-content p {
+  margin: 0;
+  font-size: 16px;
+} 
+
+ 
+
+::ng-deep .mat-mdc-tab {
+  background-color: transparent; /* Default background */
+  color: #1a73e8; /* Default text color */
+  font-weight: bold;
+  /* transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out; */
+
+}
+
+::ng-deep .mat-mdc-tab.mdc-tab--active {
+  background-color: rgba(26, 115, 232, 0.15) !important; /* Light blue background */
+  color: #1a73e8 !important; /* Text color */
+
+  border-bottom: 1px solid #1DA1F2;
+}
+
+::ng-deep .mdc-tab-indicator__content--underline {
+  background-color: #1a73e8 !important; /* Blue underline */
+  height: 3px !important; /* Adjust thickness */
+  
+}
+
+
+/* Disabled state */
+.disabled-button {
+  background-color: #dcdcdc !important;  /* Light gray color */
+  color: #a8a8a8;  /* Darker gray text */
+  cursor: not-allowed;
+}
+
+/* Enabled state */
+.enabled-button {
+   
+  color: white;
+  cursor: pointer;
+}
+
+/* Optional: You can also add some hover effects */
+.enabled-button:hover {
+  background-color:#0000cc !important;  /* Darker green on hover */
+}
+
+mat-card {
+  width: 104% !important; 
+  max-width: 104%; 
+  box-sizing: border-box ;
+  margin: 0 auto; 
+  overflow: hidden;
+  height: 61.8% !important; 
+  border: 1px solid #bfbfbf;
+}
+
+.gate-detail{
+width: 100% !important;
+border: none;
+}
+@media (min-width: 100%) {
+  mat-card {
+  box-sizing: border-box ;
+    width:100% !important; 
+    max-width: 80% !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  mat-card {
+    width: 95%; /* Allow more space on smaller screens */
+    max-width: 95%;
+  }
+}
+
+/* For zoom behavior, adjust max-width dynamically based on viewport width */
+@media (max-width: 1024px) {
+  mat-card {
+    width: 100%; /* Make sure mat-card still takes full width at medium zoom levels */
+  }
+
+.cancellation{
+  margin-right: 10px;
+}
+
+
+}
+

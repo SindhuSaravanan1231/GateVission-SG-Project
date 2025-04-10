@@ -1,0 +1,97 @@
+<!-- 
+<mat-tab-group dynamicHeight p-4 [(selectedIndex)]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)">
+    <mat-tab label="Team Creation" [ngClass]="{'team-active': selectedTabIndex === 0}">
+  
+      <div class="container">
+        <div class="left-side">
+          <div class="header-container">
+            <span class="team-create">Create New Team</span>
+            <button mat-raised-button class="Add-Team" (click)="addTeam()">
+              <i class="bi bi-person-plus"></i>
+               Team
+            </button>
+          </div>
+          <br />
+  
+          <div *ngFor="let team of teamFormInputs; let i = index" class="team-form">
+            <div class="team-row">
+              <span class="Team2"> Team</span><br />
+              <select [(ngModel)]="team.selectedTeam" (change)="onDropdownChange(i)" class="form-control"
+              [disabled]="isValidated && !validatedTeams[i]?.selected" >
+                <option value="" disabled>Select Team </option>
+                <option *ngFor="let teamOption of teamOptions" [value]="teamOption">{{ teamOption }}</option>
+              </select>
+            </div>
+  
+            <div *ngIf="team.selectedTeam">
+              <div *ngFor="let input of team.inputs; let j = index; trackBy: trackByIndex" class="input-container">
+                <input type="text" #inputBox [ngModel]="team.inputs[j]" required class="inputbox"
+                  (ngModelChange)="updateInputValue(i, j, $event)" maxlength="20" 
+                  [disabled]="isValidated && !validatedTeams[i]?.selected" />
+                <button *ngIf="j === 0 && team.inputs.length < 10" class="plus-icon" mat-raised-button
+                  (click)="addInputBox(i)">+</button>
+              </div>
+            </div>
+          </div>
+  
+  <div>
+    <div *ngIf="teamFormInputs.length > 0" class="button-container">
+      <button mat-raised-button class="cancel-button" (click)="cancel()">✖ Cancel</button>
+      <div *ngIf="showError" class="error-message">Please select your team</div>
+      <button mat-raised-button class="validate-button" (click)="validateTeams()" [disabled]="!canValidate()"><mat-icon class="verified-ico">verified   </mat-icon>  Validate</button>
+    </div>
+  </div>
+        </div>
+        
+  
+       
+        <div class="right-side-container">
+          <mat-card class="validate-submit-card">
+            <mat-card-header>
+              <mat-card-title class="validate-header">
+                <mat-icon class="verified-icon">verified   </mat-icon>   Validate Your Details</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="right-side">
+              </div>
+            </mat-card-content>
+            <mat-card-actions class="submit-container">
+              <button class="submit-button">Submit</button>
+            </mat-card-actions>
+          </mat-card>
+        
+         
+          <mat-card class="second-card">
+            <mat-card-content>
+              <div class="right-side">
+                <div *ngFor="let validatedTeam of validatedTeams; let i = index" class="validated-team row">
+                  <div class="col-8">
+                    <mat-checkbox [(ngModel)]="validatedTeam.selected" (change)="onTeamSelectionChange(i)">
+                      {{ validatedTeam.name }}
+                    </mat-checkbox>
+                  </div>
+                  <div class="col-4 button-group">
+                    <button mat-icon-button (click)="editTeam(i)">
+                      <mat-icon >edit</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="deleteTeam(i)">
+                      <mat-icon class="delete-button">delete</mat-icon>
+                    </button>
+                  </div>
+        
+                  
+                    <div *ngFor="let member of validatedTeam.members; let j = index" class="row">
+                      <div class="col-8">
+                        <mat-checkbox [(ngModel)]="selectedMembers[j]" (change)="toggleMemberSelection(j)" class="member">
+                          {{ member }}
+                        </mat-checkbox>
+                      </div>
+                    </div>
+                  
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </mat-tab>  -->

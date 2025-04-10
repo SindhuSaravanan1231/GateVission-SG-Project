@@ -1,0 +1,17 @@
+.layoutcls{
+    background: #f2f2f2;
+}
+
+.a{
+    margin-left: -48px;
+    
+}
+.b {
+  
+        margin-right: -23px;
+
+}
+
+.col-10{
+    flex: 1 5 auto;
+}
