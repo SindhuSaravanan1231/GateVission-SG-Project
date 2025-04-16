@@ -4,15 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GateVision.Data.DBModels
+namespace GateVision.Domain.Models
 {
     public class MOMParticipants : BaseEntity
     {
         public int Id { get; set; }
         public int MomId { get; set; }
-        public int RoleId { get; set;}
+        public int RoleId { get; set; }
         public int UserId { get; set; }
-        public bool Attendance {  get; set; }
+        public bool Attendance { get; set; }
 
     }
 }

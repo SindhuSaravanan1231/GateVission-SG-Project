@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GateVision.Data.DBModels
+namespace GateVision.Domain.Models
 {
     public class GanttMaster : BaseEntity
     {
@@ -19,10 +19,10 @@ namespace GateVision.Data.DBModels
         public DateTime StartDate { get; set; }
         public DateTime ActualStartDate { get; set; }
         public DateTime CompletionDate { get; set; }
-        public DateTime ActualCompletionDate { get; set;}
+        public DateTime ActualCompletionDate { get; set; }
         public DateTime UpdatedCompletionDate { get; set; }
         public bool IsMilestone { get; set; }
-        public string Remarks { get; set;}
+        public string Remarks { get; set; }
 
     }
 }

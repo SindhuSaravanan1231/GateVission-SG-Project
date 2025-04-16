@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GateVision.Data.DBModels
+namespace GateVision.Domain.Models
 {
     public class UserMaster : BaseEntity
     {
@@ -12,6 +12,6 @@ namespace GateVision.Data.DBModels
         public string SGID { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public string Email {  get; set; }
+        public string Email { get; set; }
     }
 }

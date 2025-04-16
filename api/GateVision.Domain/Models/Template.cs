@@ -4,13 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GateVision.Data.DBModels
+namespace GateVision.Domain.Models
 {
-    public class ActionStatus : BaseEntity
+    public class Template : BaseEntity
     {
         public int Id { get; set; }
-        public string Action { get; set; }
-        public int HeaderId { get; set; }
-
+        public string TemplateName { get; set; }
     }
 }
