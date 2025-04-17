@@ -15,13 +15,19 @@ export class DashboardComponent implements OnInit, OnChanges {
   @Input() max: number = 5;
   @Input() number: number = 5;
 
-  total = 0;
+ 
   startDate = new Date();
-  hold = 0;
+  filters = {
+    in4orm: true,
+    metriks: true
+  };
   selectedMonth: Date = new Date();
-  inProgress = 0;
-  holdPercent = 0;
-  progressPercent = 0;
+  
+  hold: number = 0;
+  inProgress: number = 0;
+  total: number = 0;
+  holdPercent = (this.hold / this.total) * 100;
+progressPercent = (this.inProgress / this.total) * 100;
   name: any = 'Vidhyasagar, G';
   managerName = '';
   canScrollLeft = false;
@@ -31,37 +37,51 @@ export class DashboardComponent implements OnInit, OnChanges {
   showLeftArrow = false;
   scrollAmount = 150;
   showRightArrow = false;
+  dropdownVisible1 = false;
+ 
   private selectedYear!: number;
 
-  projects = [
+  allProjects = [
     { name: 'IN4.0RM Haiphong', progress: 4, max: 5, stage: 'Build Sign-off', Edittime: 'Edited 1 Hour Ago' },
     { name: 'Metriks Robertsbridge', progress: 3, max: 5, stage: 'Obtain formal Business Signoff', Edittime: 'Edited 1 Hour Ago' },
     { name: 'In4.0rm LeamChabang', progress: 2, max: 5, stage: 'System is ready', Edittime: 'Edited Now' },
     { name: 'Metriks', progress: 1, max: 5, stage: 'UAT and KU training is done', Edittime: 'Edited Now' },
-    { name: 'In4.0rm LeamChabang', progress: 2, max: 5, stage: 'System is ready', Edittime: 'Edited Now' },
-    { name: 'Metriks', progress: 1, max: 5, stage: 'UAT and KU training is done', Edittime: 'Edited Now' },
-    { name: 'In4.0rm LeamChabang', progress: 2, max: 5, stage: 'System is ready', Edittime: 'Edited Now' },
-  
+    { name: 'In4.0rm Matra', progress: 3, max: 5, stage: 'Obtain formalBusiness Signoff', Edittime: 'Edited Now' },
   ];
 
+
+  toggleDropdown() {
+    this.dropdownVisible1 = !this.dropdownVisible1;
+  }
+
+  projects: any[] = [];
   constructor(private dashboardService: DashboardService) {}
 
   ngOnInit() {
-    this.selectedMonth = new Date(); // Ensure correct month and year
+    this.selectedMonth = new Date();
+   
+    this.total = this.allProjects.length;
+    this.hold = this.allProjects.filter(p => p.progress === 1).length;
+    this.inProgress = this.total - this.hold;
+  
+    // Must calculate after values are set
+    this.holdPercent = (this.hold / this.total) * 100;
+    this.progressPercent = (this.inProgress / this.total) * 100;
+    this.applyFilter();
     this.fetchData();
-  
-    this.dashboardService.getProjectData().subscribe(data => {
-      this.total = data.total;
-      this.hold = data.hold;
-      this.inProgress = data.inProgress;
-  
-      this.holdPercent = (this.hold / this.total) * 100;
-      this.progressPercent = (this.inProgress / this.total) * 100;
-    });
   }
+  
+  
 
   ngOnChanges(changes: SimpleChanges): void {}
-
+  applyFilter() {
+    this.projects = this.allProjects.filter(project => {
+      const name = project.name.toLowerCase();
+      const showIn4orm = this.filters.in4orm && name.includes('in4.0rm');
+      const showMetriks = this.filters.metriks && name.includes('metriks');
+      return showIn4orm || showMetriks;
+    });
+  }
   fetchData() {
     const formattedMonth = this.selectedMonth.toISOString().slice(0, 7);
     this.dashboardService.getEmployeeData(formattedMonth).subscribe((data: any) => {
@@ -70,6 +90,28 @@ export class DashboardComponent implements OnInit, OnChanges {
       setTimeout(() => this.checkArrowVisibility(), 100);
     });
   }
+
+
+
+  getFontColor(progress: number): string {
+    switch (progress) {
+      case 1: return 'Orange';
+      case 2: return 'Green';
+      case 3: return 'red';
+      case 4: return 'blue';
+      case 5: return '#6200ea';
+      default: return 'black';
+    }
+  }
+  
+  avatars = [
+    { img: '' },
+    { img: '' },
+    { img: '' },
+    { img: '' },
+    { img: '' }
+  ];
+  
 
   getProgressStyle(progress: number, max: number): string {
     const progressPercentage = (progress / max) * 100;
@@ -203,6 +245,8 @@ export class DashboardComponent implements OnInit, OnChanges {
       setTimeout(() => this.checkArrowVisibility(), 300);
     }
   
+
+    
   
   }
     

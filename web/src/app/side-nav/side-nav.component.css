@@ -198,3 +198,17 @@ body.dark-mode .theme-label {
   height: 100%;
   overflow: hidden !important;
 }
+
+/* .na{
+  margin-right: 10px;
+} */
+
+.sidebar-button {
+  display: flex;
+  align-items: center;
+
+}
+
+.sidebar-button img {
+  margin-right: 10px;  /* Adds space between the image and the text */
+}

@@ -1,17 +1,35 @@
  <div class="headcls" >
   <div class="dash">
-  <div class="name-create"><br>
-  <span class="welcome">Welcome to Gate Vision! {{name}}</span>
-  <button mat-raised-button class="create">
-  <mat-icon>add</mat-icon>create
-   </button> 
-  </div>
+    <div class="name-create"><br>
+      <span class="welcome">Welcome to Gate Vision! {{name}}</span>
+      
+        <!-- <mat-icon [matMenuTriggerFor]="filterMenu" style="cursor: pointer;" class="filter-alt">filter_alt</mat-icon>
+
+        <mat-menu #filterMenu="matMenu" class="custom-filter-menu">
+          <div class="menu-items">
+            <mat-checkbox [(ngModel)]="filters.in4orm" (change)="applyFilter()">IN4.0RM</mat-checkbox>
+            <mat-checkbox [(ngModel)]="filters.metriks" (change)="applyFilter()">Metriks</mat-checkbox>
+          </div>
+        </mat-menu> -->
+         
+      
+      <button mat-raised-button class="create">
+        <mat-icon>add</mat-icon>create
+      </button>
+    </div>
   
   <mat-card class="cardcls">
     <div class="headings" class="p-4 " style="margin-bottom: -15px; margin-top: -15px;">
     <div class="top">
       <h1>Projects</h1>
       <p class="project-count-circle">0{{ projects.length }}</p>
+      <mat-icon [matMenuTriggerFor]="filterMenu" style="cursor: pointer;">filter_alt</mat-icon>
+
+      <!-- Dropdown menu with checkboxes -->
+      <mat-menu #filterMenu="matMenu" class="custom-filter-menu">
+        <mat-checkbox [(ngModel)]="filters.in4orm" (change)="applyFilter()">IN4.0RM</mat-checkbox>
+        <mat-checkbox [(ngModel)]="filters.metriks" (change)="applyFilter()">Metriks</mat-checkbox>
+      </mat-menu>
     </div>
    <div scroll-wrapper>
     <div class="card-container">
@@ -36,13 +54,25 @@
         </mat-card-content>
 
         <mat-card-content class="gate-stage-container">
-          <p class="gate-stage"><span class="progress-show">0{{ project.progress }}</span>/0{{ project.max }}</p>
+          <div class="gate-stage">
+            <a class="progress-show" [ngStyle]="{
+              'color': getFontColor(project.progress)
+            }">
+              0{{ project.progress }}
+            </a>/0{{ project.max }}
+          
+            <!-- Avatar right below progress-show -->
+            <div class="avatar-group">
+              <img src="./../../assets/image/Avatar.png" alt="" class="avatar" />
+            </div>
+          </div>
           <div class="progress-circle">
             <div class="outer" [ngStyle]="{'background': getProgressStyle(project.progress, project.max)}">
               <div class="inner">
                 <div class="progress-count">Total Gates 
                   <p class="number">0{{ project.progress }}</p>
                 </div>
+            
               </div>
             </div>
           </div>
@@ -68,28 +98,7 @@
           <p class="manager-name">{{ managerName }}</p>
         </div>  
         <div class="">
-          <!-- <div class="calendar-wrapper">
-            <div class="custom-calendar-trigger" (click)="picker.open()">
-              <p class="month-current">{{ getDisplayValue() }}</p>
-              <mat-icon>calendar_today</mat-icon>
-            </div>
-          
-            <input
-              matInput
-              [matDatepicker]="picker"
-              [value]="getDisplayValue()"
-              readonly
-              hidden
-            />
-            <mat-datepicker
-              #picker
-              startView="multi-year"
-              (monthSelected)="chosenMonthHandler($event, picker)"
-              panelClass="month-picker"
-              [startAt]="selectedMonth"
-            ></mat-datepicker>
-          </div> -->
-          <!-- dashboard.component.html -->
+        
 <div class="calendar-wrapper">
   <mat-form-field class="calendar">
     <div class="custom-calendar-trigger custom-datepicker" (click)="picker.open()">
@@ -111,13 +120,9 @@
   [startAt]="selectedMonth"
   (yearSelected)="chosenYearHandler($event)"
 ></mat-datepicker>
-
   </mat-form-field>
 </div>
-
-      </div>
-        
-        
+      </div>  
         <div class="legend">
           <div class="legend-item">Task &gt; 10 Hours <a class="red-box"></a></div>
           <div class="legend-item" style="margin-left: -18px;">
@@ -147,24 +152,26 @@
             >
               &lt;
             </button>
-  
+          
             <div #employeeScroll class="employee-columns scrollable">
               <div class="employee-column" *ngFor="let emp of employees">
-                <div
-                  *ngFor="let hour of emp.weeklyTaskHours.slice().reverse()"
-                  [ngClass]="getColorClass(hour)"
-                  class="dot"
-                ></div>
-                <div
-                  style="border-top: 1px solid; width: 100%; margin-top: 8px;"
-                >
+                <!-- Loop through weekly task hours -->
+                <ng-container *ngFor="let hour of emp.weeklyTaskHours.slice().reverse()">
+                  <div class="dot-wrapper">
+                    <div [ngClass]="getColorClass(hour)" class="dot"></div>
+                    <div class="hour-label">{{ hour < 10 ? ('0' + hour) : hour }} Hrs</div>
+                  </div>
+                </ng-container>
+          
+                <!-- Employee name below -->
+                <div style="border-top: 1px solid; width: 100%; margin-top: 8px;">
                   <div class="employee-name">
                     <mat-card class="emp-name">{{ emp.name }}</mat-card>
                   </div>
                 </div>
               </div>
             </div>
-  
+          
             <button
               class="arrow right"
               (click)="scrollRight1()"
@@ -173,6 +180,7 @@
               &gt;
             </button>
           </div>
+          
         </div>
       </div>
     </div>
@@ -180,47 +188,50 @@
   
 </div>
 
-<div class="overall-circle">
+<div class="overall-circle"> 
   <mat-card class="donut-card">
-    <div class="donut-wrapper">
-      <div class="project-summary">
-        <div>All Project <strong>{{ total }}</strong></div>
-        <div class="legend">
-          <span class="dot1 orange"></span> Hold <strong>{{ hold }}</strong>
+    <div class="project-summary">
+      <p class="header">Project Overview</p>
+      <div class="summary-row">
+        <div class="item">
+          All Project <p class="project-len">{{ projects.length | number: '2.0' }}</p>
         </div>
-        <div class="legend">
-          <span class="dot1 blue"></span> In Progress <strong>{{ inProgress }}</strong>
+        <div class="item">
+          <p class="orange-dot"></p> Hold <strong>{{ hold | number: '2.0' }}</strong>
         </div>
-      </div>
-    
-      <div class="donut-chart">
-        <svg viewBox="0 0 36 36" class="circular-chart">
-          <path class="circle-bg"
-            d="M18 2.0845
-               a 15.9155 15.9155 0 0 1 0 31.831
-               a 15.9155 15.9155 0 0 1 0 -31.831" />
-    
-          <path class="circle hold"
-            [attr.stroke-dasharray]="holdPercent + ', 100'"
-            d="M18 2.0845
-               a 15.9155 15.9155 0 0 1 0 31.831
-               a 15.9155 15.9155 0 0 1 0 -31.831" />
-    
-          <path class="circle progress"
-            [attr.stroke-dasharray]="progressPercent + ', 100'"
-            d="M18 2.0845
-               a 15.9155 15.9155 0 0 1 0 31.831
-               a 15.9155 15.9155 0 0 1 0 -31.831" />
-        </svg>
-    
-        <div class="center-text">
-          <div>Total Projects</div>
-          <div class="count">{{ total }}</div>
+        <div class="item">
+          <p class="blue-dot"></p> In Progress <strong>{{ inProgress | number: '2.0' }}</strong>
         </div>
       </div>
     </div>
-    
-  </mat-card>
-</div>
 
+    <div class="donut-chart">
+      <svg viewBox="0 0 36 36" class="circular-chart">
+        <!-- Background Circle -->
+        <path class="circle-bg"
+              d="M18 2.0845
+                 a 15.9155 15.9155 0 0 1 0 31.831
+                 a 15.9155 15.9155 0 0 1 0 -31.831" />
+
+        <!-- Progress Circle (blue) -->
+        <path class="circle progress"
+              [attr.stroke-dasharray]="progressPercent + ', 100'"
+              d="M18 2.0845
+                 a 15.9155 15.9155 0 0 1 0 31.831
+                 a 15.9155 15.9155 0 0 1 0 -31.831" />
+
+        <!-- Hold Circle (orange, on top) -->
+        <path class="circle hold"
+              [attr.stroke-dasharray]="holdPercent + ', 100'"
+              d="M18 2.0845
+                 a 15.9155 15.9155 0 0 1 0 31.831
+                 a 15.9155 15.9155 0 0 1 0 -31.831" />
+      </svg>
+
+      <div class="center-text">
+        <div class="label">Total Projects</div><br><br>
+        <div class="count">{{ projects.length | number: '2.0' }}</div>
+      </div>
+    </div>
+  </mat-card>
 </div>

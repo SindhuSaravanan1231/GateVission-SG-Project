@@ -9,46 +9,55 @@
         <div class="header-container">
           <span class="team-create">Create New Team</span>
           <button mat-raised-button class="Add-Team1" (click)="addTeam()">
-          <img src="./../../assets/image/add-user-2-16 (2).png" alt="" style="height: 14px; width: 14px;"> Team
+            <img src="./../../assets/image/add-user-2-16 (2).png" alt="" style="height: 14px; width: 14px;"> Team
           </button>
         </div>
-        <br/>
+        <br />
+      
         <div *ngFor="let team of teamFormInputs; let i = index" class="team-form">
           <div class="team-row">
             <span class="Team2">Team</span><br />
-            <select [(ngModel)]="team.selectedTeam" 
-                    (change)="onDropdownChange(i)" 
+            <select [(ngModel)]="team.selectedTeam"
+                    (change)="onDropdownChange(i)"
                     (keydown)="onKeydown($event, i)"
-                    class="form-control" 
-                    [disabled]="isValidated && validatedTeams[i] && !validatedTeams[i].selected">
-              <option value="" disabled>Select Team </option>
+                    class="form-control"
+                    [disabled]="isValidated && !validatedTeams[i].selected">
+              <option value="" disabled>Select Team</option>
               <option *ngFor="let teamOption of teamOptions" [value]="teamOption">{{ teamOption }}</option>
             </select>
           </div>
-        
+      
           <div *ngIf="team.selectedTeam">
             <div *ngFor="let input of team.inputs; let j = index; trackBy: trackByIndex" class="input-container">
-              <input type="text" #inputBox [ngModel]="team.inputs[j]" required class="inputbox" (ngModelChange)="updateInputValue(i, j, $event)" maxlength="20"
-               [disabled]="isValidated && !validatedTeams[i].selected && team.editableIndex !== j" />
+              <select [(ngModel)]="team.inputs[j]"
+                      class="inputbox"
+                      (ngModelChange)="updateInputValue(i, j, $event)"
+                      [disabled]="isValidated && !validatedTeams[i].selected && team.editableIndex !== j">
+                <option value="" disabled>Select Participants</option>
+                <option *ngFor="let member of memberOptions" [value]="member">{{ member }}</option>
+              </select>
+      
               <button *ngIf="j === 0 && team.inputs.length < 10"
-               class="plus-icon" mat-raised-button (click)="addInputBox(i)">+</button>
+                      class="plus-icon"
+                      mat-raised-button
+                      (click)="addInputBox(i)">+</button>
             </div>
           </div>
         </div>
-        <div>
-          <div *ngIf="teamFormInputs.length > 0" class="button-container">
-            <button mat-raised-button class="cancel-button cancellation" (click)="cancel()">✖ Cancel</button>
-            <div *ngIf="showError" class="error-message">Please select your team</div>
-            <button mat-raised-button 
-            class="validate-button" 
-            (click)="validateTeams()" 
-            [disabled]="!canValidate()"
-            [ngClass]="{'disabled-button': !canValidate(), 'enabled-button': canValidate()}">
-        <mat-icon class="verified-ico">verified</mat-icon> Validate
-    </button>
-          </div>
+      
+        <div *ngIf="teamFormInputs.length > 0" class="button-container">
+          <button mat-raised-button class="cancel-button cancellation" (click)="cancel()">✖ Cancel</button>
+          <div *ngIf="showError" class="error-message">Please select your team</div>
+          <button mat-raised-button
+                  class="validate-button"
+                  (click)="validateTeams()"
+                  [disabled]="!canValidate()"
+                  [ngClass]="{'disabled-button': !canValidate(), 'enabled-button': canValidate()}">
+            <mat-icon class="verified-ico">verified</mat-icon> Validate
+          </button>
         </div>
       </div>
+      
 
     
       <div class="right-side-container">
@@ -103,10 +112,12 @@
 
   </div>
   <div class="border 2">
-  <mat-tab label="Template Creation" [ngClass]="{  'current-active-tab': selectedTabIndex === 1, 'other-tab': selectedTabIndex !== 1  }" >
+ 
 
+    <mat-tab label="Template Creation" [ngClass]="{ 'current-active-tab': selectedTabIndex === 1, 'other-tab': selectedTabIndex !== 1 }">
       <div *ngIf="selectedTabIndex === 1" class="container">
-     
+        
+        <!-- Left Side -->
         <div class="left-side">
           <div class="header-container">
             <span class="team-create">Create New Template</span>
@@ -114,26 +125,37 @@
               <img src="./../../assets/image/add-user-2-16 (2).png" alt="" style="height: 14px; width: 14px;"> Gate
             </button>
           </div>
+    
           <div class="gate-sectionss">
+            <p class="input-above">Template Name</p>
+            <input type="text" class="template" />
+    
             <div *ngFor="let gate of gates; let i = index" class="gate-section">
-              <p class="input-above">Template Name</p>
-              <input type="text" class="template" />
               <p class="input-above">Gate</p>
-              <input type="text" [placeholder]="'Gate ' + i" readonly class="gate" />
-              <button *ngIf="gatePlusVisibility[i]" mat-raised-button class="plus-icon1" (click)="adddGate()">+</button>
+              <input 
+                type="text" 
+                class="gate" 
+                [(ngModel)]="gate.gateName" 
+                [placeholder]="'Gate ' + (i + 0)" 
+                (focus)="setDefaultGateName(i)" 
+              />
               <p class="input-above">Goal</p>
               <input type="text" [(ngModel)]="gate.goal" class="goal" />
-
-              <div *ngFor="let criterion of gate.criteria; let j = index;">
-                <p class="input-above">Criteria</p>
-                <input  type="text" [(ngModel)]="criterion.criterion" (input)="logCriteria(i, j)" class="criterion" />
-                <button  mat-raised-button class="plus-icon1" (click)="addCriterion(i)">+</button>
-
-                <p class="input-above">Description</p><textarea  [(ngModel)]="criterion.description" (input)="logCriteria(i, j)" class="description"></textarea>
+              <div *ngFor="let env of gate.environments">
+                <p class="env-gate">{{ env }}:</p>
+              
+                <div *ngFor="let criterion of gate.criteriaByEnv[env]; let j = index">
+                  <p class="input-above">Criteria</p>
+                  <input type="text" [(ngModel)]="gate.criteriaByEnv[env][j].criterion" class="criterion" />
+                  <button mat-raised-button class="plus-icon1" (click)="addCriterion(i, env)">+</button>
+                  <p class="input-above">Description</p>
+                  <textarea [(ngModel)]="gate.criteriaByEnv[env][j].description" class="description"></textarea>
+                </div>
               </div>
+
             </div>
           </div>
-
+    
           <div *ngIf="gates.length > 0" class="button-container">
             <button mat-raised-button class="cancel-button" (click)="cancel()">✖ Cancel</button>
             <div *ngIf="showError" class="error-message">Please select your team</div>
@@ -142,8 +164,8 @@
             </button>
           </div>
         </div>
-
-      
+    
+        <!-- Right Side -->
         <div class="right-side-container">
           <mat-card class="validate-submit-card">
             <mat-card-header>
@@ -158,30 +180,71 @@
               <button class="submit-button">Submit</button>
             </mat-card-actions>
           </mat-card>
-
           <mat-card class="template-show" >
-            <mat-card-content>
-              <div *ngFor="let gate of validatedGates; let i=index" class="gate-card">
-                <mat-card class="gate-detail">
-                  <mat-card-header (click)="gate.expanded = !gate.expanded" style="cursor: pointer;" class="gate-mat-right">
-                    <mat-card-title style="font-size: 15px;">Gate {{ i + 0 }} -<span class="goal-text">{{ gate.goal }}</span></mat-card-title>
-                    <mat-icon class="toggle-arrow">
-                      {{ gate.expanded ? 'keyboard_arrow_down' :'keyboard_arrow_right'}}
-                    </mat-icon>
-                  </mat-card-header>
-                  <mat-card-content *ngIf="gate.expanded">
-                    <div *ngFor="let criterion of gate.criteria" class="criteria-container">
-                      <div class="criterion-box">{{ criterion.criterion }}</div>
-                      <div class="description-box">{{ criterion.description }}</div>
-                    </div>
-                  </mat-card-content>
-                </mat-card>
-              </div>
-            </mat-card-content>
+          <div *ngFor="let gate of validatedGates; let i = index" class="gate-card">
+           
+      
+              <mat-card-header (click)="gate.expanded = !gate.expanded" class="gate-mat-right" style="cursor: pointer;">
+              <div  class="gate-header">
+                <mat-card-title class="goal-text">
+                  Gate {{ i + 0 }} - {{ gate.goal }} 
+                </mat-card-title></div>
+                <mat-icon class="toggle-arrow">
+                  {{ gate.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}
+                </mat-icon>
+              </mat-card-header>
+            
+          
+              <mat-card-content *ngIf="gate.expanded">
+                <div *ngFor="let env of objectKeys(gate.criteriaByEnv)" class="environment-section">
+                  <h4 class="env-header">{{ env }}:</h4>
+                  <div *ngFor="let c of gate.criteriaByEnv[env]" class="criteria-container">
+                    <div class="criterion-box"><strong></strong> {{ c.criterion }}</div>
+                    <div class="description-box"><strong></strong> {{ c.description }}</div>
+                  </div>
+                </div>
+              </mat-card-content>
+          
+          </div>
           </mat-card>
+          
+          
         </div>
+        
+      <div *ngIf="showGatePopup" class="overlay-background"></div>
+
+        <!-- Popup Mat Card -->
+     <div *ngIf="showGatePopup" class="popup-overlay">
+  <mat-card class="popup-card">
+    <mat-card-title class="popup-tittle">
+      Which Environment Gate Do you want to Add?
+    </mat-card-title>
+
+    <mat-card-content class="environment-select">
+      <mat-checkbox [(ngModel)]="selectedEnvironments.production">Production</mat-checkbox>
+      <mat-checkbox [(ngModel)]="selectedEnvironments.quality" class="popup-quality">Quality</mat-checkbox>
+    </mat-card-content>
+
+    <mat-card-actions class="ok-cancel">
+      <button mat-button (click)="confirmGateSelection()" class="ok-popup">
+        <img src="./../../assets/image/ok-icon.png" alt="" style="height: 35px; width: 35px;">
+      </button>
+      <button mat-button (click)="showGatePopup = false" class="cancel-popup">
+        <img src="./../../assets/image/cancel-icon.png" alt="" style="height: 40px; width: 40px;">
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+
+
+        
+        
+    
       </div>
     </mat-tab>
+    
+ 
   </div>
   </div>
   </mat-tab-group>

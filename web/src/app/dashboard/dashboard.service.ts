@@ -22,7 +22,7 @@ export class DashboardService {
       };
     } else if (month === '2025-04') {
       data = {
-        manager: 'Abishag Priyadharshini',
+        manager: 'Sakthi Vadivel',
         employees: [
           { name: 'Employee 1', weeklyTaskHours: [9, 40, 28, 32, 6] },
           { name: 'Employee 2', weeklyTaskHours: [5, 40, 6, 10, 12] },
@@ -35,7 +35,7 @@ export class DashboardService {
     } else {
       // Default data
       data = {
-        manager: 'Dharani',
+        manager: 'Sakthi Vadivel',
         employees: [
           { name: 'Employee 1', weeklyTaskHours: [0, 0, 0, 0, 0] },
           { name: 'Employee 2', weeklyTaskHours: [0, 0, 0, 0, 0] },
@@ -53,9 +53,9 @@ export class DashboardService {
 
   getProjectData(): Observable<{ total: number, hold: number, inProgress: number }> {
     return of({
-      total: 5,
-      hold: 1,
-      inProgress: 4
+      total: 7,
+      hold: 2,
+      inProgress: 5
     });
   }
 }

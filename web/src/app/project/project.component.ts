@@ -7,6 +7,21 @@ interface Team {
   selected: boolean;
   editableMembers: boolean[];
   editableIndex: number | null;  
+ 
+}
+
+interface Criterion {
+  criterion: string;
+  description: string;
+  
+}
+
+interface Gate {
+  gateName: string;
+  goal: string;
+  environments: string[];
+  criteriaByEnv: { [env: string]: { criterion: string; description: string }[] };
+  expanded?: boolean;
 }
 
 @Component({
@@ -17,22 +32,47 @@ interface Team {
 export class ProjectComponent {
 
   @Input() tabs: any[] = []; 
-  teamOptions = ['Project Team', 'Plant Team', 'Technical Team', 'Support Team'];
+  teamOptions = ['Project Team', 'Plant Team'];
   teamFormInputs: any[] = [];
   selectedTabIndex = 0;
+  memberOptions: string[] = ['Metriks Deployment Manager','Metriks Deployment Engineer','Matricks PLC Engineer','Plant Manager',
+                             'plant management','Plant Energy Champion','Plant Process Champion','Plant Automation Champion','key users'
+  ];
+  objectKeys = Object.keys;
   validatedTeams: Team[] = [];
+
   selectedTeamIndex: number = -1;
   selectedMembers: boolean[] = [];
   isValidated: boolean = false;
+  templateName: string = '';
+  showValidationCard: boolean = false;
+
   showError: boolean = false; 
-  gates: { goal: string; criteria: { criterion: string; description: string }[];expanded?: boolean; }[] = [];
-  validatedGates: { goal: string; criteria: { criterion: string; description: string }[];expanded?: boolean;  }[] = [];
+  firstGateCreated = false; // Track whether first gate is created
+firstSelectedEnvironments: string[] = []; // Remember first selection
+  // gates: { goal: string; criteria: { criterion: string; description: string }[];expanded?: boolean; }[] = [];
+  validatedGates: {
+    
+    goal: string;
+    criteriaByEnv: {
+      [env: string]: { criterion: string; description: string }[];
+    };
+    expanded?: boolean;
+  }[] = [];
+  
   showPlusButton: boolean[] = [];
+  gates: any[] = [];
+
   isContentVisible: boolean = true;
   gatePlusVisibility: boolean[] = [];
   criterionPlusVisibility: boolean[]=[];
   
- 
+  showGatePopup = false;
+  selectedEnvironments: { production: boolean; quality: boolean } = {
+    production: false,
+    quality: false
+  };
+
 
   tabData = [
     { label: 'Team Tab', content: 'This is the Team Tab Content' },
@@ -65,7 +105,13 @@ export class ProjectComponent {
     this.teamFormInputs[teamIndex].selectedTeam = selectElement.value;
   }
   
-  
+  setDefaultGateName(index: number) {
+    const gate = this.gates[index];
+    if (!gate.gateName || gate.gateName.trim() === '') {
+      gate.gateName = `Gate ${index +0}`;
+    }
+  }
+
   showScrollbar() {
     const leftSidePanel = document.querySelector('.left-side') as HTMLElement;
     if (leftSidePanel) {
@@ -98,6 +144,8 @@ export class ProjectComponent {
   validateTeams() {
     let isValid = true;
     this.showError = false;
+    this.isValidated = true;
+    this.showValidationCard = true;
     this.teamFormInputs.forEach((team, teamIndex) => {
       if (!team.selectedTeam) {
         isValid = false;
@@ -146,6 +194,7 @@ export class ProjectComponent {
         team.inputs.every((input: string) => input.trim() !== '')
     );
   }
+  
 
   cancel() {
     this.teamFormInputs = [];
@@ -156,7 +205,11 @@ export class ProjectComponent {
     this.showError = false;
     this.gates = [];
     this.validatedGates=[];
+    this.selectedEnvironments = { production: false, quality: false };
+    this.firstSelectedEnvironments = [];
+    this.firstGateCreated = false;
   }
+
 
   editTeam(index: number) {
     const team = this.validatedTeams[index];
@@ -228,7 +281,7 @@ export class ProjectComponent {
   }
  
   validatetemplate() {
-    console.log('Validate button clicked!'); 
+    console.log('Validate button clicked!');
   
     if (this.gates.length === 0) {
       this.showError = true;
@@ -237,16 +290,19 @@ export class ProjectComponent {
     }
   
     this.validatedGates = this.gates.map(gate => ({
-      goal: gate.goal.trim() !== '' ? gate.goal : "Untitled Gate",
-      criteria: gate.criteria.filter(c => c.criterion.trim() !== '').map(c => ({
-        criterion: c.criterion.trim(),
-        description: c.description.trim()
-      })), expanded: false, 
+      gateName: gate.gateName,
+      goal: gate.goal?.trim() || "Untitled Goal",
+      criteriaByEnv: gate.criteriaByEnv,
+      expanded: false
     }));
-    console.log("Validated Gates:", this.validatedGates);
   
+    console.log("Validated Gates:", this.validatedGates);
     this.showError = false;
+    this.showValidationCard = true;
   }
+  
+
+  
 
   logCriteria(gateIndex: number, criterionIndex: number) {
     console.log(`Gate ${gateIndex}, Criterion ${criterionIndex}:`, this.gates[gateIndex].criteria[criterionIndex]);
@@ -265,19 +321,76 @@ export class ProjectComponent {
     this.gates.push({ goal: '', criteria: [] });
     console.log('Gates:', this.gates);
   }
-  addCriterion(index: number) {
-    
-    this.gates[index].criteria.push({ criterion: '', description: '' });
-    this.gatePlusVisibility[index] = false;
-    console.log('Updated Gates:', this.gates);
-  }
+ 
 
   adddGate() {
+    if (!this.firstGateCreated) {
+      this.showGatePopup = true; // Show popup first time
+    } else {
+      this.pushGateFromSavedEnvironments();
+    }
+  }
+
+  confirmGateSelection() {
+    const selectedEnvs = [];
+  
+    if (this.selectedEnvironments.production) {
+      selectedEnvs.push('Production');
+    }
+  
+    if (this.selectedEnvironments.quality) {
+      selectedEnvs.push('Quality');
+    }
+  
+    if (selectedEnvs.length === 0) {
+      return;
+    }
+  
+    const criteriaByEnv: any = {};
+    for (const env of selectedEnvs) {
+      criteriaByEnv[env] = [
+        { criterion: '', description: '' }
+      ];
+    }
+  
     this.gates.push({
+      gateName: '',
       goal: '',
-      criteria: [{ criterion: '', description: '' }],
-      expanded: false,
+      environments: selectedEnvs,
+      criteriaByEnv: criteriaByEnv
     });
-    this.gatePlusVisibility.push(true);
+  
+    this.showGatePopup = false;
+  
+    // Reset selections
+    this.selectedEnvironments = { production: false, quality: false };
+  }
+  
+
+  
+  pushGateFromSavedEnvironments() {
+    const criteria: Criterion[] = this.firstSelectedEnvironments.map(env => ({
+      environment: env,
+      criterion: '',
+      description: ''
+    }));
+
+    this.gates.push({
+      gateName: '',
+      goal: '',
+      environments: [...this.firstSelectedEnvironments],
+      criteria
+    });
+  }
+  
+  addCriterion(gateIndex: number, environment: string) {
+    this.gates[gateIndex].criteriaByEnv[environment].push({
+      criterion: '',
+      description: ''
+    });
   }
   }
+  
+  
+  
+
