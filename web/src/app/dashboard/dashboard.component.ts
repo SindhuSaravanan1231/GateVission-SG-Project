@@ -2,9 +2,10 @@ import { Component, Input, ViewChild, OnChanges, SimpleChanges, ElementRef, OnIn
 import { DashboardService } from '../dashboard/dashboard.service'; // Adjust the path as needed
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css'],
+    selector: 'app-dashboard',
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.css'],
+    standalone: false
 })
 export class DashboardComponent implements OnInit, OnChanges {
   @ViewChild('cardContainer') cardContainer!: ElementRef;
