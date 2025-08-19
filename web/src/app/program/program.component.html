@@ -1,0 +1,246 @@
+<!-- HEADER -->
+<div class="top1">
+    <span 
+      class="toggle-option" 
+      [class.active-tab]="activeTabIndex === 0" 
+      (click)="toggleTab(0)" (click)="setTab(0)">
+      Program Creation
+    </span>
+    
+    <span 
+      class="toggle-option" 
+      [class.active-tab]="activeTabIndex === 1" 
+      (click)="toggleTab(1)" (click)="setTab(1)">
+      Module Creation
+    </span>
+  </div>
+  
+  
+  <div class="tab-container">
+   <!-- PROGRAM CREATION -->
+    <div *ngIf="activeTabIndex === 0" [@slideInOut]="{ value: '', params: {
+      enterTransform: 'translateX(-100%)',
+      leaveTransform: 'translateX(100%)'
+    } }"> 
+     
+    <div class="row" >
+      <!-- LEFT SIDE CONTAINER -->
+        <div class="left-side col-5" >
+          <div class="header-container">
+            <span class="team-create">Create New Module </span>
+          </div>
+          <div class="input-main">
+            <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" >
+              <div class="input-box">
+                <label class="label-head">Program Name</label><br>
+               
+                <input class="input-boxline2" type="text" [(ngModel)]="projectData.programName" name="programName" formControlName="programName">
+              </div>
+      
+              <div class="input-box">
+                <label class="label-head">Add Role</label><br>
+                <input class="input-boxline2" type="text" [(ngModel)]="projectData.addRole" name="addRole" formControlName="addRole">
+               
+              </div>
+            
+            <div class="button-container" *ngIf="isFormComplete()">
+              <button mat-raised-button class="cancel-button cancellation"  (click)="onCancel()">✖ Cancel</button>
+              <button mat-raised-button color="primary" type="submit" class="validate-button">
+                <mat-icon class="verified-ico">verified</mat-icon> Validate
+              </button>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+        
+       <!-- RIGHT SIDE CONTAINER -->
+        <div class="right-side-container col-7">
+          <mat-card class="validate-submit-card">
+            <mat-card-header>
+              <mat-card-title class="validate-header">
+                <mat-icon class="verified-icon">verified</mat-icon> Validate Your Details
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-actions class="submit-container">
+              <button class="submit-button" mat-raised-button  type="submit">
+                Submit
+              </button>
+            </mat-card-actions>
+          </mat-card>
+          <mat-card class="second-card">
+            <mat-card-content>
+             
+              <div  *ngIf="submittedDataList.length > 0" class="row"  >
+               
+                
+                <div class="team-list col-8">
+                  <div *ngFor="let data of submittedDataList; let i = index" class="team-entry">
+                    <div class="team-role">
+                      <span class="team-name"  style="font-size: 16px;">{{ data.role }}</span>
+                      <div class="action-buttons col-4">
+                        <button mat-icon-button class="edit1" (click)="editSelectedResponsibles(i)" [disabled]="!hasSelected(i)">
+                          <img src="./../../assets/image/Edit-icon.png" alt="Edit">
+                        </button>
+                        <button mat-icon-button class="delete1" (click)="deleteData(i)" [disabled]="!hasSelected(i)">
+                          <img src="./../../assets/image/delete icon.png" alt="Delete">
+                        </button>
+                      </div>
+                    </div>
+                    <div class="team-responsibles">
+                      
+                      <div *ngFor="let addrole of data.responsibleList; let j = index" class="responsible-item person-data">
+                       
+                        <label class="custom-checkbox">
+                          <input 
+                            type="checkbox"
+                            (change)="toggleSelection1(i, j)"
+                            [checked]="selectedResponsibles.has(i + '-' + j)">
+                          <span class="checkmark"></span>
+                        </label>
+                        {{ addrole }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                
+              
+                
+              </div>
+             
+              
+              <div *ngIf="submittedDataList.length == 0">
+                <p class="placeholder-text"></p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+    
+         
+          
+          
+    
+           
+          
+        </div>
+      </div>
+    
+      
+      
+    </div>
+  
+      <!-- MODULE CREATION -->
+  
+    <div *ngIf="activeTabIndex === 1"  [@slideInOut]="{ value: '', params: {
+      enterTransform: 'translateX(100%)',
+      leaveTransform: 'translateX(-100%)'
+    } }"> 
+      
+        <div class="row" >
+          <!-- LEFT SIDE CONTAINER -->
+          <div class="left-side col-5" >
+            <div class="header-container">
+              <span class="team-create">Create New Module </span>
+            </div>
+            <div class="input-main">
+              <form [formGroup]="projectForm1" (ngSubmit)="onSubmit1()" >
+                <div class="input-box">
+                  <label class="label-head">Program Name</label><br>
+                  <select class="input-boxline" [(ngModel)]="projectData1.programName" name="programName" formControlName="programName">
+                    <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+                  </select><br>
+                </div>
+        
+                <div class="input-box">
+                  <label class="label-head">Add Role</label><br>
+                  <input class="input-boxline2" type="text" [(ngModel)]="projectData1.addRole" name="addRole" formControlName="addRole">
+                 
+                </div>
+              
+              <div class="button-container" *ngIf="isFormComplete1()">
+                <button mat-raised-button class="cancel-button cancellation"  (click)="onCancel1()">✖ Cancel</button>
+                <button mat-raised-button color="primary" type="submit" class="validate-button">
+                  <mat-icon class="verified-ico">verified</mat-icon> Validate
+                </button>
+              </div>
+            </form>
+            </div>
+            
+          </div>
+          
+           <!-- RIGHT SIDE CONTAINER -->
+          <div class="right-side-container col-7">
+            <mat-card class="validate-submit-card">
+              <mat-card-header>
+                <mat-card-title class="validate-header">
+                  <mat-icon class="verified-icon">verified</mat-icon> Validate Your Details
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-actions class="submit-container">
+                <button class="submit-button" mat-raised-button  type="submit">
+                  Submit
+                </button>
+              </mat-card-actions>
+            </mat-card>
+            <mat-card class="second-card">
+              <mat-card-content>
+               
+                <div  *ngIf="submittedDataList1.length > 0" class="row"  >
+                 
+                  
+                  <div class="team-list col-8">
+                    <div *ngFor="let data of submittedDataList1; let i = index" class="team-entry">
+                      <div class="team-role">
+                        <span class="team-name"  style="font-size: 16px;">{{ data.role }}</span>
+                        <div class="action-buttons col-4">
+                          <button mat-icon-button class="edit1" (click)="editSelectedResponsibles1(i)" [disabled]="!hasSelected1(i)">
+                            <img src="./../../assets/image/Edit-icon.png" alt="Edit">
+                          </button>
+                          <button mat-icon-button class="delete1" (click)="deleteData1(i)" [disabled]="!hasSelected1(i)">
+                            <img src="./../../assets/image/delete icon.png" alt="Delete">
+                          </button>
+                        </div>
+                      </div>
+                      <div class="team-responsibles">
+                       
+                        <div *ngFor="let addrole of data.responsibleList; let j = index" class="responsible-item person-data">
+                         
+                          <label class="custom-checkbox">
+                            <input 
+                              type="checkbox"
+                              (change)="toggleSelection1(i, j)"
+                              [checked]="selectedResponsibles.has(i + '-' + j)">
+                            <span class="checkmark"></span>
+                          </label>
+                          {{ addrole }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  
+                
+                  
+                </div>
+               
+                
+                <div *ngIf="submittedDataList1.length == 0">
+                  <p class="placeholder-text"></p>
+                </div>
+              </mat-card-content>
+            </mat-card>
+      
+           
+            
+            
+      
+             
+            
+          </div>
+        </div>
+      
+      
+    </div>
+  </div>
+  
+  

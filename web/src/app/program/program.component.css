@@ -1,0 +1,396 @@
+.project {
+    font-size: 96%;
+  }
+  .rightside{
+      width: 100% !important;
+      max-width: 50%;
+      height: 652px;
+      margin-left: 25px;
+      border: 1px solid;
+  }
+  .team-create{
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-left: -10%;
+      margin-top: 6%;
+  }
+  .header-container{
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      color: #1B55F5;
+      margin-right: 20px;
+      font-weight: bold;
+      margin-left: 11%;
+  }
+  .Add-Team1{
+      background-color: #e6e6ff!important;
+      color:#1B55F5 !important;
+      border: none;
+      font-size: 12px !important;
+      padding: 10px 15px; 
+      font-size: 14px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px; 
+      margin-left: 230px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      cursor: pointer; 
+    }
+  .left-side{
+      flex: 1;
+      height: 72vh;
+      overflow-y: scroll !important;
+      scrollbar-width: thin;
+      position: relative;
+      scrollbar-gutter: stable both-edges;
+      padding-right: 10px;
+      border-right: 2px solid #ddd;
+      width: 50% !important;
+      background-color: #ffffff!important;
+      margin-left: 2%;
+    }
+  .left-side{
+      flex: 1;
+      overflow-y: scroll !important;
+      overflow-x: hidden !important;
+      padding-right: 10px;
+      border-right: 2px;
+      scrollbar-gutter: stable;
+      padding-right: 10px;
+      background-color: #ffffff!important;
+    }
+  .label-head{
+      margin-top: 3%;
+    }
+  .input-box{
+      margin-left: 5%;
+    }
+  
+  .input-boxline{
+     margin-top: 1%;
+     background-color: transparent !important;
+     width: 332px !important;
+     height: 30px !important;
+     border-color: #ccc;
+     border-radius: 5PX;
+     outline: none;
+    }
+  .input-boxline1 {
+      background-color: transparent !important;
+      margin-top: 1%;
+      width: 332px !important;
+      height: 30px !important;
+      border-radius: 5PX;
+      outline: none;
+      border: 1px solid #ccc;
+    }
+  .input-boxline2 {
+      margin-top: 1%;
+      width: 332px !important;
+      height: 30px !important;
+      border: 1px solid #ccc;
+      border-radius: 5PX;
+      outline: none;
+    }
+  
+  .Add-Team1{
+    background-color: #e6e6ff !important;
+    color: #1B55F5 !important;
+    border: none;
+    margin-left: 77%;
+    margin-top: -8%;
+    font-size: 12px !important;
+    padding: 10px 15px;
+    border-radius: 6px;
+    width: 25%;
+    }
+  
+  
+  .validate-submit-card{
+    height:70px;
+    overflow: hidden;
+    margin-right: 40px;
+    border-bottom-right-radius: 0%;
+    border-bottom-left-radius: 0%;
+    border: 1px solid #ccc;
+    margin-top: 1%;
+    width: 104%;
+  }
+  .right-side-container {
+      width: 100% !important; 
+      max-width: 50%;
+      gap:5px;
+      margin-left: 3%;
+      margin-right: 3%;
+    
+  }
+  .validate-header {
+      margin-right: 30px;
+      padding-bottom: 0;
+      border-bottom: none;
+      color: #1B55F5;
+      font-size: 15px;
+     
+    }
+  .verified-icon {
+      color: #1DA1F2 !important;
+      vertical-align: middle;
+      gap: 2px;
+    }
+  .submit-button{
+      background-color: #04AA6D !important;
+      border: none;
+      color: white !important;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      width: 77px;
+      height:31px;
+      margin-top:-85px;
+      border-radius: 8px;
+      border-top:2px solid #add;
+      font-size: 13px;
+      margin-left: auto;
+  }
+  
+  .second-card{
+    width: 103.9%;
+    height: 91%;
+    top:1px;
+    overflow-y: scroll;
+    padding-top: 0px;
+    border-top-right-radius: 0%;
+    border-top-left-radius: 0%;
+    border-top: 1px solid white;
+    border: 1px solid #ccc;    
+  }
+  .row{
+    background-color: #ffffff!important;
+  }
+  
+  .submit-section {
+    margin-top: -7px;
+      text-align: right;  
+  }
+  .validate-button {
+    background-color: #3333ff !important; 
+    color: white !important;
+    margin-left: 195px !important; 
+    border-radius: 6px !important;
+    width: 116px;
+    cursor: pointer;
+    background: none;
+    border:none;
+    padding-bottom: 5px;
+    
+  }
+  .cancel-button {
+    width: 100px;
+    background-color: #ffe6e6 !important;
+    border-radius: 4px !important;
+    color: #ff1a1a !important;
+    height: 35px !important;
+    background: none;
+    border: none;
+    color: red;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: -2px;
+    font-size: 12px;    
+  }
+        
+       
+  .action-buttons {
+    display: flex;
+    gap: 8px; 
+    align-items: center;   
+    border: none;
+    /* margin-bottom: 27%; */
+    margin-left: 110%;
+      margin-top: -8%;
+  }
+  .edit1{
+    border: none;
+    background-color: #ffffff
+  }
+  .delete1{
+    border: none;
+    background-color: #ffffff
+  }
+  
+  
+  
+  .button-container button {
+    margin-right: 10px;  
+  }
+  
+  .button-container {
+    position: fixed;
+    bottom: -7px;  
+    left: 0;
+    
+    background-color: #fff;
+    padding: 10px 20px;  
+    margin-left: 238px;
+    z-index: 10;
+  }
+  
+  .checkbox-group {
+   
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .checkbox-group label {
+   
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  
+   .top1 {
+    display: flex;
+    justify-content: space-between;
+    background-color: #fff;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    margin-top: 0.5%;
+    width: 98%;
+    margin-left: 1%;
+    font-size: 14px !important;
+    font-family: sans-serif;
+    font-weight: bold;
+    overflow: hidden; 
+  }
+  
+  .toggle-option {
+    flex: 1; 
+    text-align: center;
+    padding: 6px 0;
+    cursor: pointer;
+    color: #888;
+    background-color: transparent;
+    transition: background-color 0.3s;
+  }
+  
+  .toggle-option:hover {
+    background-color: rgba(63, 81, 181, 0.1);
+  }
+  .action-buttons1 {
+    display: flex;
+    justify-content: start;
+    gap: 10px;
+    /* margin-left: 110%;
+    margin-top: -14%; */
+    border: none;
+    margin-left: 70%;
+    margin-top: -45%;
+  }
+  .edit2{
+    border: none;
+    background-color: #ffffff
+  
+  }
+  .delete2{
+    border: none;
+    background-color: #ffffff
+  }
+  
+  .input-boxline3{
+    margin-top: 1%;
+      width: 332px !important;
+      height: 71px !important;
+      border: 1px solid #ccc;
+      border-radius: 5PX;
+      outline: none;
+  }
+  
+  
+  .active-tab {
+    background-color: rgba(26, 115, 232, 0.15);
+    color: #3F51B5;
+    /* margin-left: -6%; */
+  }
+  
+  
+  .submitted-card {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    word-wrap: break-word;
+  }
+  .person-data{
+   margin-top: 1%;
+   margin-left: 6%;
+  }
+    
+  .checkbox-group label {
+    display: inline-block;    
+    font-size: 14px;       
+  }
+  .custom-checkbox {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+  }
+  
+  .custom-checkbox input[type="checkbox"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+  }
+  
+  .custom-checkbox input:checked ~ .checkmark {
+    background-color: rgb(209, 83, 104);
+    border-color:rgb(209, 83, 104);
+  }
+  
+  .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+  }
+  
+  .custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+  }
+  
+  
+  .custom-checkbox .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .person-data{
+    margin-left: 5%;
+  }
+  .databind{
+    margin-left: 5%;
+  }

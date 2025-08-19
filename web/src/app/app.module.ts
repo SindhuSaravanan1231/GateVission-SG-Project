@@ -8,7 +8,9 @@ import { NavComponent } from './nav/nav.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HomeComponent } from './home/home.component';
 import { ProjectComponent } from './project/project.component';
-import {MatCardModule} from '@angular/material/card';
+import { AdminComponent } from './admin/admin.component';
+import { ProgramComponent } from './program/program.component';
+import { MatCardModule} from '@angular/material/card';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatTableModule } from '@angular/material/table';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -22,14 +24,19 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDialogModule } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelectModule } from '@angular/material/select';  // Import MatSelectModule
+import { MatSelectModule } from '@angular/material/select'; 
 import { MatNativeDateModule } from '@angular/material/core';
-import { MatCheckboxModule } from '@angular/material/checkbox'; // If you're using checkboxes
+import { MatCheckboxModule } from '@angular/material/checkbox'; 
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
-
-
-
+import { provideHttpClient } from '@angular/common/http';
+import { TemplateComponent } from './template/template.component'; 
+import { ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common'; 
+import { ChangeDetectorRef } from '@angular/core';
+import { FormBuilder, FormGroup,  FormArray, FormControl } from '@angular/forms';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @NgModule({
   declarations: [
@@ -38,7 +45,10 @@ import { MatInputModule } from '@angular/material/input';
     NavComponent,
     DashboardComponent,
     HomeComponent,
-    ProjectComponent
+    ProjectComponent,
+    TemplateComponent,
+    AdminComponent,
+    ProgramComponent,
   ],
   imports: [
     BrowserModule,
@@ -62,14 +72,16 @@ import { MatInputModule } from '@angular/material/input';
     MatNativeDateModule,
     MatDatepickerModule,
     MatInputModule,
-    
-    
+    MatPaginator,
+    ReactiveFormsModule,
+    CommonModule,
+    MatPaginatorModule,
     
     
    
     
   ],
-  providers: [],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

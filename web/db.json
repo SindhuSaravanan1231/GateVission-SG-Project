@@ -1,0 +1,146 @@
+{
+  "registration": [
+    {
+      "firstName": "venkat",
+      "lastName": "sekar",
+      "sgid": "34577",
+      "mailid": "vs@gmail.com",
+      "validFrom": "2025-05-20",
+      "validTo": "2025-04-29",
+      "userProfile": "User",
+      "id": "2d95"
+    },
+    {
+      "firstName": "sindhu",
+      "lastName": "sarvanan",
+      "sgid": "12345",
+      "mailid": "sindhu@gmail.com",
+      "validFrom": "2025-04-22",
+      "validTo": "2025-04-29",
+      "userProfile": "key users",
+      "id": "2c93"
+    },
+    {
+      "id": "a4d2",
+      "firstName": "karthick ",
+      "lastName": "kumar",
+      "sgid": "3947",
+      "mailid": "karthick@gmail.com",
+      "validFrom": "2025-04-22",
+      "validTo": "2025-04-29",
+      "userProfile": "Plant Manager"
+    },
+    {
+      "id": "0e1b",
+      "firstName": "jeeva",
+      "lastName": "nathan",
+      "sgid": "111",
+      "mailid": "jn@gmail.com",
+      "validFrom": "2025-04-24",
+      "validTo": "2025-04-29",
+      "userProfile": "key users"
+    },
+    {
+      "id": "a51d",
+      "firstName": "nivyaa ",
+      "lastName": "rajan",
+      "sgid": "38946",
+      "mailid": "nr@gmail.com",
+      "validFrom": "2025-04-23",
+      "validTo": "2025-05-05",
+      "userProfile": "Plant Manager"
+    },
+    {
+      "id": "24bf",
+      "firstName": "vidya sagar",
+      "lastName": "g",
+      "sgid": "3647635",
+      "mailid": "vidyasagar@saintgobain.com",
+      "validFrom": "2025-04-30",
+      "validTo": "2025-05-03",
+      "userProfile": "key users"
+    },
+    {
+      "id": "1857",
+      "firstName": "muthu",
+      "lastName": "lakshmi",
+      "sgid": "468930",
+      "mailid": "ml@gmail.com",
+      "validFrom": "2025-04-25",
+      "validTo": "2025-04-30",
+      "userProfile": "Metriks Deployment Manager"
+    },
+    {
+      "id": "f9c5",
+      "firstName": "dhanush",
+      "lastName": "ragav",
+      "sgid": "121212",
+      "mailid": "dr@gmail.com",
+      "validFrom": "2025-04-25",
+      "validTo": "2025-05-01",
+      "userProfile": "Plant Automation Champion"
+    },
+    {
+      "id": "cb5c",
+      "firstName": "rajesh",
+      "lastName": "kumar",
+      "sgid": "73846",
+      "mailid": "rk@gmail.com",
+      "validFrom": "2025-04-29",
+      "validTo": "2025-04-22",
+      "userProfile": "Metriks Deployment Engineer"
+    },
+    {
+      "firstName": "saastha",
+      "lastName": "Reshma",
+      "sgid": "374659000",
+      "mailid": "saasthareshma@gmail.com",
+      "validFrom": "2025-04-30",
+      "validTo": "2025-04-30",
+      "userProfile": "key users",
+      "id": "7ad0",
+      "status": "disabled"
+    },
+    {
+      "id": "99d9",
+      "firstName": "deepika",
+      "lastName": "prince",
+      "sgid": "78493485",
+      "mailid": "dp@gmail.com",
+      "validFrom": "2025-04-29",
+      "validTo": "2025-04-29",
+      "userProfile": "Matricks PLC Engineer"
+    },
+    {
+      "id": "2734",
+      "firstName": "ravendra",
+      "lastName": "kumar",
+      "sgid": "35647099",
+      "mailid": "ravendrakumar@gmail.com",
+      "validFrom": "2025-05-10",
+      "validTo": "2025-05-21",
+      "userProfile": "Metriks Deployment Engineer",
+      "status": "disabled"
+    },
+    {
+      "firstName": "jeeva ",
+      "lastName": "nathi",
+      "sgid": "9047356",
+      "mailid": "jeevanathi@gmail.com",
+      "validFrom": "2025-05-10",
+      "validTo": "2025-05-18",
+      "userProfile": "Metriks Deployment Manager",
+      "id": "b273"
+    }
+  ],
+  "send-email": [
+    {
+      "id": "5fa8",
+      "email": "dhanushraaghavlc@gmail.com"
+    },
+    {
+      "id": "0a1b",
+      "email": "sindhu@gmail.com"
+    }
+  ]
+}

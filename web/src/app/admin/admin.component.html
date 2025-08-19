@@ -1,0 +1,237 @@
+<div class="top1 row"   >
+    <label class="register col-6">  User Management </label>
+    <div class="  col-6  d-flex justify-content-end align-items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="tool1" width="24" height="24" 
+   viewBox="0 0 24 24" fill="#808080" ><path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path></svg> 
+      <input type="text" class="search1" placeholder=" Search "   (keyup)="applyFilter($event)"  >
+    
+   <button   class="button col-6" (click)="toggleForm()" ><mat-icon id="icon1">add</mat-icon>Add User</button>          
+    </div>
+    
+  </div>
+
+  <!-- User Form in mat-card -->
+<div *ngIf="showForm" class="overlay">
+  <mat-card class="popup-card" >
+    <h2 class="adduserheading" style="color: #3f51b5;">Add User</h2>
+    <form [formGroup]="registrationForm" (ngSubmit)="onFormSubmit()">
+      <div class="form-group row"  style="margin-top: 0%;">
+       <div class="registerbox col-6  floating-group" >
+        <input type="text" id="firstName" formControlName="firstName"  class="custom-input" placeholder=" " required  />
+        <label for="firstName" [class.floated]="registrationForm.get('firstName')?.value" class="floating-label">First Name <span>*</span></label>
+          <div 
+            *ngIf="registrationForm.get('firstName')?.hasError('required') && registrationForm.get('firstName')?.touched"
+            class="required">
+            First Name is required
+          </div>
+        </div>
+        
+        
+
+        <div class="registerbox col-6 floating-group">
+          <input type="text" id="lastName" formControlName="lastName" class="custom-input" placeholder=" " required/>
+          <label for="lastName" [class.floated]="registrationForm.get('lastName')?.value" class="floating-label">Last Name <span>*</span></label>
+          <div 
+            *ngIf="registrationForm.get('lastName')?.hasError('required') && registrationForm.get('lastName')?.touched"
+            class="required">
+            Last Name is required
+          </div>
+        </div>
+        
+        <div class="registerbox col-6 floating-group">
+          <input type="text" id="sgid" formControlName="sgid" class="custom-input" placeholder=" " required  />
+          <label for="sgid" [class.floated]="registrationForm.get('sgid')?.value" class="floating-label">SG ID  <span>*</span></label>
+          <div 
+            *ngIf="registrationForm.get('sgid')?.hasError('required') && registrationForm.get('sgid')?.touched"
+            class="required">
+            SG ID is required
+          </div>
+        </div>
+        
+        <div class="registerbox col-6 floating-group">
+          <input  type="text" id="mailid" formControlName="mailid" class="custom-input" placeholder=" " required  />
+          <label for="mailid" [class.floated]="registrationForm.get('mailid')?.value" class="floating-label">Mail ID <span>*</span></label>
+          <div 
+            *ngIf="registrationForm.get('mailid')?.hasError('required') && registrationForm.get('mailid')?.touched"
+            class="required">
+            Mail ID is required
+          </div>
+          <div 
+            *ngIf="registrationForm.get('mailid')?.hasError('email') && registrationForm.get('mailid')?.touched"
+            class="required">
+            Enter a valid email
+          </div>
+        </div>
+        
+        <div class="registerbox col-6 floating-group" >
+          <input type="date" [min]="today" id="validFrom"  formControlName="validFrom" class="custom-input custom-date-input"  [ngClass]="{'has-value': registrationForm.get('validFrom')?.value}" placeholder=" " (change)="onDateChange()" placeholder=" " required  />
+          <label for="validFrom" class="floating-label" style="padding-right: 2rem;" [class.floated]="registrationForm.get('validFrom')?.value" >Valid From <span>*</span></label>
+          <div 
+            *ngIf="registrationForm.get('validFrom')?.hasError('required') && registrationForm.get('validFrom')?.touched"
+            class="required">
+            Valid From is required
+          </div>
+        </div>
+        
+        
+        
+        <div class="registerbox  col-6 floating-group" >
+          <input type="date" id="validTo" formControlName="validTo"  class="custom-input  custom-date-input"  placeholder=" " [ngClass]="{'has-value': registrationForm.get('validTo')?.value}" (change)="onDateChange()" required  />
+          <label for="validTo" class="floating-label" style="padding-right: 2rem;" [class.floated]="registrationForm.get('validTo')?.value" >Valid To <span>*</span></label>
+          
+          <div 
+            *ngIf="registrationForm.get('validTo')?.hasError('required') && registrationForm.get('validTo')?.touched"
+            class="required" >
+            Valid To is required
+          </div>
+        </div>
+        
+   
+  <div class="registerbox border1 col-6 floating-group" tabindex="0" (click)="toggleDropdown()" (blur)="closeDropdown()">
+    <div class="custom-select-box1">
+      <label for="userProfile" class="floating-label"  [class.floated]="selectedRole" style="left: 4px;">
+        User Profile <span>*</span>
+      </label>
+  
+      <div class="selected-option" [class.has-value]="selectedRole">
+        {{ selectedRole || '' }}
+      </div>
+  
+      <ul class="custom-options" *ngIf="dropdownOpen">
+        <li *ngFor="let role of roles" (click)="selectRole(role)">
+          {{ role }}
+        </li>
+      </ul>
+    </div>
+  
+    <div *ngIf="registrationForm.get('userProfile')?.hasError('required') && registrationForm.get('userProfile')?.touched"
+         class="required">
+      User Profile is required
+    </div>
+  </div>
+  
+
+ 
+  <div class="registerbox col-6 floating-group">
+    <div class="floating-select-wrapper">
+      <select id="program" formControlName="program"  class="custom-input" required (change)="onProgramChange()" [ngClass]="{ 'has-value': registrationForm.get('program')?.value }" style="padding-left: 12%;" >
+        <option value="" disabled hidden></option>
+        <option value="IN4.0RM">IN4.0RM</option>
+        <option value="Metric">Metric</option>
+      </select>
+      <label for="program" class="floating-label">Program <span>*</span></label>
+    </div>
+  
+    <div 
+      *ngIf="registrationForm.get('program')?.hasError('required') && registrationForm.get('program')?.touched"
+      class="required" >
+      Program is required
+    </div>
+   
+  </div>
+  
+  
+   </div>
+  
+      <div class="mt-3 text-end"style="position: absolute; bottom: 20px; right: 20px; width: calc(100% - 40px);">
+        <button mat-raised-button color="primary" type="submit" class="custom-submit-btn">Submit</button>
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </mat-card>
+</div>
+  
+  
+
+ 
+     
+  <div class="table-container"> 
+    <div  class="mat-elevation-z8">
+     <div class="table-wrapper ">
+      <table mat-table [dataSource]="dataSource" class="mat-table" matSort>
+        <div matColumnDef="sgid">
+           <th mat-header-cell *matHeaderCellDef > SGID </th>
+           <td mat-cell *matCellDef="let product" style="padding-top: 10px;"> {{ product.sgid }} </td>
+         </div>
+ 
+         <div matColumnDef="name">
+           <th mat-header-cell *matHeaderCellDef > Name </th>
+           <td mat-cell *matCellDef="let product" style="padding-top: 10px;" >
+             {{ product.firstName }} {{ product.lastName }}
+           </td>
+         </div>
+     
+         
+         <div matColumnDef="mailid">
+           <th mat-header-cell *matHeaderCellDef > Email </th>
+           <td mat-cell *matCellDef="let product" style="padding-top: 10px;"> {{ product.mailid }} </td>
+         </div>
+     
+         
+         <div matColumnDef="validFrom">
+           <th mat-header-cell *matHeaderCellDef > Valid From </th>
+           <td mat-cell *matCellDef="let product" style="padding-top: 10px;" > {{ product.validFrom }} </td>
+         </div>
+     
+        
+         <div matColumnDef="validTo">
+           <th mat-header-cell *matHeaderCellDef> Valid To </th>
+           <td mat-cell *matCellDef="let product"style="padding-top: 10px;"> {{ product.validTo }} </td>
+         </div>
+ 
+         <div matColumnDef="program">
+           <th mat-header-cell *matHeaderCellDef> Program </th>
+           <td mat-cell *matCellDef="let product"style="padding-top: 10px;"> {{ product.program }} </td>
+         </div>
+     
+         
+         <div matColumnDef="userProfile">
+           <th mat-header-cell *matHeaderCellDef > Profile </th>
+           <td mat-cell *matCellDef="let product" style="padding-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ product.userProfile }} </td>
+         </div>
+     
+         <div matColumnDef="status"  >
+           <th mat-header-cell *matHeaderCellDef > Status </th>
+           <td mat-cell *matCellDef="let product" style="padding-top: 10px;" >
+             {{ product.status === 'disabled' ? 'Disabled' : 'Active' }}
+           </td>
+         </div>
+ 
+         <div matColumnDef="actions">
+           <th mat-header-cell *matHeaderCellDef > Actions </th>
+           <td mat-cell *matCellDef="let product">
+             <button mat-icon-button [matMenuTriggerFor]="menu">
+               <mat-icon>more_horiz</mat-icon>
+             </button>
+             <mat-menu #menu="matMenu">
+               <button mat-menu-item (click)="onEdit(product)" >
+                 <mat-icon>edit</mat-icon>
+                 <span>Edit</span>
+               </button>
+               <button mat-menu-item (click)="disableUser(product)" [ngStyle]="{
+                 'color': product.status === 'disabled' ? 'gray' : 'red'
+               }"  [disabled]="product.status === 'disabled'">
+               <mat-icon [ngStyle]="{ 'color': product.status === 'disabled' ? 'gray' : 'red' }">block</mat-icon>
+                 <span >Disable</span>
+               </button>
+             </mat-menu>
+           </td>
+         </div>
+     
+         
+         <tr mat-header-row *matHeaderRowDef="displayedColumns"  ></tr>
+         <tr mat-row *matRowDef="let row; columns: displayedColumns;" ></tr>
+       </table>
+     </div>
+    
+      <div class="row">
+        <mat-paginator class=" col-8 " [pageSizeOptions]="[5, 10, 15, 20]" [pageSize]="5" showFirstLastButtons></mat-paginator>
+        <button class="col-4  export" (click)="exportToExcel()"  >Export Excel</button>
+      </div>
+
+      
+    </div>
+   
+  </div>
+  
+  

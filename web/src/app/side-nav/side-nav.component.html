@@ -20,9 +20,20 @@
           <img src="./../../assets/image/Template.png" alt="" style="height:  25px;width: 25px;"> Templates
         </button>
 
-        <button class="sidebar-button" routerLink="/admin" routerLinkActive="active">
-       <img src="./../../assets/image/Admin.png" alt="" style="height:  25px;width: 25px; "> Admin
-        </button>
+
+        <button class="sidebar-button" (click)="toggleAdminDropdown()">
+            <img src="./../../assets/image/Admin.png" alt="" style="height: 25px; width: 25px; margin-right: 10px;">
+            Admin
+            <mat-icon style="margin-left: auto;">{{ adminDropdownOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+          
+          
+          <div *ngIf="adminDropdownOpen" class="admin-submenu">
+            <button class="sidebar-sub-button1" routerLink="/admin" routerLinkActive="active"> <span class="dot"></span>User</button>
+            <button class="sidebar-sub-button1" routerLink="/program" routerLinkActive="active"> <span class="dot"></span>Program</button>
+          </div>
+
+         
 
         <button class="sidebar-button" routerLink="/settings" routerLinkActive="active">
           <img src="./../../assets/image/setting.png" alt="" style="height:  25px;width: 25px; "> Settings

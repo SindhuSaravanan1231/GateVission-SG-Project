@@ -8,6 +8,7 @@ import { Component } from '@angular/core';
 })
 export class SideNavComponent {
   isDarkMode = false;
+  adminDropdownOpen = false;
 
   toggleTheme() {
     this.isDarkMode = !this.isDarkMode;
@@ -16,5 +17,10 @@ export class SideNavComponent {
     } else {
       document.body.classList.remove('dark-mode');
     }
+  }
+
+  toggleAdminDropdown() {
+    this.adminDropdownOpen = !this.adminDropdownOpen;
+   
   }
 }

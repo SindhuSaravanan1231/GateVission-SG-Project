@@ -1,0 +1,254 @@
+<div class="top1">
+  <span 
+    class="toggle-option" 
+    [class.active-tab]="activeTabIndex === 0" 
+    (click)="toggleTab(0)" (click)="setTab(0)">
+    Project Creation
+  </span>
+  
+  <span 
+    class="toggle-option" 
+    [class.active-tab]="activeTabIndex === 1" 
+    (click)="toggleTab(1)" (click)="setTab(1)">
+    Team Members
+  </span>
+</div>
+
+
+<div class="tab-container">
+ <!-- PROJECT CREATION -->
+  <div *ngIf="activeTabIndex === 0" [@slideInOut]="{ value: '', params: {
+    enterTransform: 'translateX(-100%)',
+    leaveTransform: 'translateX(100%)'
+  } }"> 
+   
+      <div class="row">
+      <!-- LEFT CONTAINER -->
+        <div class="left-side col-5">
+          <div class="header-container">
+            <span class="team-create">Create New Project </span>
+          </div>
+          <div class="input-main">
+            <form  [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+              <div class="input-box">
+                <label class="label-head">Project Name</label><br>
+                <input class="input-boxline1" type="text"  name="projectName" formControlName="projectName"><br>
+              </div>
+              <div class="input-box">
+                <label class="label-head">Business</label><br>
+                <select class="input-boxline" name="business" formControlName="business">
+                  <option *ngFor="let item of business" [value]="item">{{ item }}</option>
+                </select><br>
+              </div>
+              <div class="input-box" >
+                <label class="label-head">Select Module</label>
+                <div class="checkbox-group input-boxline">
+                  <label *ngFor="let mod of modules" >
+                    <label class="custom-checkbox">
+                      <input 
+                      type="checkbox" 
+                      [value]="mod" 
+                      [checked]="selectedModules.includes(mod)"
+                      (change)="onCheckboxChange($event)">
+                      <span class="checkmark"></span>
+                    </label>
+                   
+                    {{ mod }}
+                  </label>
+                </div>
+              </div>
+              <div class="input-box" >
+                <label class="label-head">SCADA Version</label><br>
+                <input class="input-boxline2" type="text"   name="scdaVersion" formControlName="scdaVersion">
+              </div>
+              <!-- <div class="input-box" >
+                <label class="label-head">Additional Info</label><br>
+                <input class="input-boxline3" type="text" name="addInfo" formControlName="addInfo">
+                
+              </div> -->
+              <div class="input-box">
+                <label class="label-head">Additional Info</label><br>
+                <textarea class="input-boxline3" name="addInfo" formControlName="addInfo" rows="3" style="resize: none"></textarea>
+              </div>
+            
+            <div class="button-container" *ngIf="isFormComplete()">
+              <button mat-raised-button class="cancel-button cancellation"  (click)="onCancel()">✖ Cancel</button>
+              <button mat-raised-button color="primary" type="submit" class="validate-button">
+                <mat-icon class="verified-ico" click="onSubmit()">verified</mat-icon> Validate
+              </button>
+              
+            </div>
+          </form>
+          </div>
+          
+        </div>
+        
+    <!-- RIGHT CONTAINER -->
+        <div class="right-side-container col-7">
+          <mat-card class="validate-submit-card">
+            <mat-card-header>
+              <mat-card-title class="validate-header">
+                <mat-icon class="verified-icon">verified</mat-icon> Validate Your Details
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-actions class="submit-container">
+              <button class="submit-button" mat-raised-button  type="submit">
+                Submit
+              </button>
+            </mat-card-actions>
+          </mat-card>
+          <mat-card class="second-card">
+            <mat-card-content>
+              <div *ngIf="submittedDataList.length > 0" >
+                <div *ngFor="let data of submittedDataList; let i = index" >
+                 <div>
+                  <p style="font-size: 16px;"><strong>{{ data.projectName }}</strong> </p>
+                  <p> <span style="font-size: 16px;">Business</span> <br><span class="databind"><label class="custom-checkbox"><input type="checkbox"><span class="checkmark"></span></label> {{ data.business }}</span></p>
+                  <p> <span style="font-size: 16px;">Module</span> <br><span class="databind"><label class="custom-checkbox"><input type="checkbox"><span class="checkmark"></span></label> {{ data.module.join(', ') }}</span></p>
+                  <p><span style="font-size: 16px;">SCADA Version</span><br> <span class="databind"><label class="custom-checkbox"><input type="checkbox"><span class="checkmark"></span></label> {{ data.scdaVersion }}</span></p>
+                  <p><span style="font-size: 16px;">Additional Info</span><br><span class="databind"><label class="custom-checkbox"><input type="checkbox"><span class="checkmark"></span></label> {{ data.addInfo }}</span> </p>
+                 </div>
+                  <div class="action-buttons1 col-4">
+                    <button mat-icon-button class="edit2" (click)="editData(i)" >
+                      <img src="./../../assets/image/Edit-icon.png" alt="Edit">
+                    </button>
+                    <button mat-icon-button class="delete2" (click)="deleteData(i)">
+                      <img src="./../../assets/image/delete icon.png" alt="Delete">
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="submittedDataList.length === 0">
+                <p class="placeholder-text"></p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          </div>
+      </div>
+    
+    
+  </div>
+
+    <!-- TEAM MEMBER -->
+
+  <div *ngIf="activeTabIndex === 1"  [@slideInOut]="{ value: '', params: {
+    enterTransform: 'translateX(100%)',
+    leaveTransform: 'translateX(-100%)'
+  } }"> 
+    
+      <div class="row" >
+        <div class="left-side col-5" >
+          <div class="header-container">
+            <span class="team-create">Create New Project </span>
+          </div>
+          <div class="input-main">
+            <form [formGroup]="projectForm1" (ngSubmit)="onSubmit1()" >
+              <div class="input-box">
+                <label class="label-head">Choose Role</label><br>
+                <select class="input-boxline" [(ngModel)]="projectData1.role" name="role" formControlName="role">
+                  <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+                </select><br>
+              </div>
+      
+              <div class="input-box">
+                <label class="label-head">Responsible</label><br>
+                <input class="input-boxline2" type="text" [(ngModel)]="projectData1.responsible" name="responsible" formControlName="responsible">
+                <button mat-raised-button class="Add-Team1" type="button"  >
+                  Invite via Email
+                </button>
+              </div>
+            
+            <div class="button-container" *ngIf="isFormComplete1()">
+              <button mat-raised-button class="cancel-button cancellation"  (click)="onCancel1()">✖ Cancel</button>
+              <button mat-raised-button color="primary" type="submit" class="validate-button">
+                <mat-icon class="verified-ico">verified</mat-icon> Validate
+              </button>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+        
+    
+        <div class="right-side-container col-7">
+          <mat-card class="validate-submit-card">
+            <mat-card-header>
+              <mat-card-title class="validate-header">
+                <mat-icon class="verified-icon">verified</mat-icon> Validate Your Details
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-actions class="submit-container">
+              <button class="submit-button" mat-raised-button  type="submit">
+                Submit
+              </button>
+            </mat-card-actions>
+          </mat-card>
+          <mat-card class="second-card">
+            <mat-card-content>
+             
+              <div  *ngIf="submittedDataList1.length > 0" class="row"  >
+               
+                
+                <div class="team-list col-8">
+                  <div *ngFor="let data of submittedDataList1; let i = index" class="team-entry">
+                    <div class="team-role">
+                      <span class="team-name"  style="font-size: 16px;">{{ data.role }}</span>
+                      <div class="action-buttons col-4">
+                        <button mat-icon-button class="edit1" (click)="editSelectedResponsibles1(i)" [disabled]="!hasSelected1(i)">
+                          <img src="./../../assets/image/Edit-icon.png" alt="Edit">
+                        </button>
+                        <button mat-icon-button class="delete1" (click)="deleteSelectedResponsibles1(i)" [disabled]="!hasSelected1(i)">
+                          <img src="./../../assets/image/delete icon.png" alt="Delete">
+                        </button>
+                      </div>
+                    </div>
+                    <div class="team-responsibles">
+                      <!-- <div *ngFor="let person of data.responsibleList; let j = index" class="responsible-item">
+                        <input 
+                        class="person-data"
+                          type="checkbox" 
+                          (change)="toggleSelection1(i, j)" 
+                          [checked]="selectedResponsibles.has(i + '-' + j)"
+                          >
+                        {{ person }}
+                      </div> -->
+                      <div *ngFor="let person of data.responsibleList; let j = index" class="responsible-item person-data">
+                       
+                        <label class="custom-checkbox">
+                          <input 
+                            type="checkbox"
+                            (change)="toggleSelection1(i, j)"
+                            [checked]="selectedResponsibles.has(i + '-' + j)">
+                          <span class="checkmark"></span>
+                        </label>
+                        {{ person }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                
+              
+                
+              </div>
+             
+              
+              <div *ngIf="submittedDataList1.length == 0">
+                <p class="placeholder-text"></p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+    
+         
+          
+          
+    
+           
+          
+        </div>
+      </div>
+    
+    
+  </div>
+</div>
+

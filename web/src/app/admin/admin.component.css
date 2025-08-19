@@ -1,0 +1,323 @@
+.top1{
+    background-color: #ffffff;
+    margin-top: 2%;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    width: 100%;
+    margin-left: 0%;
+    padding: 9px;
+}
+
+.tool1{
+    margin-right: -7px;
+    margin-bottom: -5px;
+}
+.button{
+    width: 18%;
+    border-radius: 6px;
+    border: none;
+    background-color:#1B55F5;
+    color: white;
+    height: 125%;
+}
+.search1{
+    border: none;
+    border-bottom: 1px solid;
+    outline: none;
+}
+.register{
+    font-size: 20px;
+    color:#1B55F5;
+    font-weight: 400;
+}
+.custom-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+.popup-content {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    min-width: 300px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+::ng-deep .mat-table thead tr {
+    
+    border: 2px solid #ccc;
+    margin-top: 2%;
+    background-color: #ffffff;  
+    border-radius: 8px;  
+    border: 2px solid #ccc;  
+    margin: 5px; 
+    width: 99%; 
+    display: flex;
+    padding-top: 9px;
+    height: 5%;
+    /* margin-left: 1% */
+ }
+
+ ::ng-deep .mat-table thead th {
+    background-color: #ffffff !important;
+    color: #1B55F5 !important;
+    text-align:center;
+    font-weight: bold;
+    margin: 5px; 
+    width: 99%; 
+    display: flex;
+    border-bottom: none;
+    margin-top: -3px;
+    font-size: 104%;
+} 
+
+::ng-deep .mat-table tbody tr {
+    margin-left: 1%;
+    background-color: #ffffff !important;
+    border: 1px solid #ccc;
+    text-align:center;
+    border-radius: 8px;  
+    margin: 5px; 
+    width: 99%; 
+    display: flex;
+    /* padding-top: 9px; */
+    min-height: 40px !important; 
+    height: 40px !important;
+  }
+
+::ng-deep .mat-table td{
+    width: 13%;
+    border-radius: 15px;  
+    border-bottom: none;
+    
+  }
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+.popup-card {
+    padding: 2rem;
+    width: 500px;
+    max-width: 90%;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    height: 467px;
+    width: 538px;
+    /* height: 379px;
+    width: 531px; */
+  }
+
+.custom-label {
+    
+    display: block;
+    margin-bottom: 4px;
+  }
+  
+.required {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+.registerbox {
+    margin-bottom: 16px;
+  }
+
+.export{
+    background-color: #1B55F5;
+    color: #ffffff;
+    border: none;
+    height: 13%;
+    width: 9%;
+    border-radius: 5px;
+    padding: 9px;
+    margin-left: 22%;
+    
+  }
+
+.paginator-fixed {
+    /* position: sticky; */
+    bottom: 0;
+    background: rgb(255, 255, 255); 
+    z-index: 10;
+    padding-top: 10px;
+    margin-right: 24%;
+  }
+
+ #icon1{
+    color: #ffffff;
+    margin-bottom: -7px;
+    font-size: 138%;
+    margin-right: -4px;
+    padding-top: 3px;
+  }
+.row{
+    background-color: white;
+    margin-top: 1%;
+  }
+
+.mat-table{
+    height: 69vh;
+    min-width: 1500px;
+  }
+select.custom-input {
+    overflow-y: auto;
+  }
+.custom-select-box {
+   position: relative;
+    width: 47%;
+    border-bottom: 1px solid;
+    padding: 8px;
+    margin-left: 5px;
+    cursor: pointer;
+    background: #fff;
+  }
+.selected-option {
+    font-size: 13px;
+    color:black;
+    
+  }
+  
+.custom-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    max-height: 100px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+  }
+  
+ 
+.dropdown-icon{
+    /* margin-left: 33%; */
+    color: #2b2c2e !important;
+    font-size: 25px;
+  }
+.custom-submit-btn {
+    background-color: #1B55F5 !important;
+    color: white !important;
+  }
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+  }
+.floating-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+.floating-select-wrapper {
+    position: relative;
+  }
+.custom-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: none;
+    border-bottom: 1px solid #111111 ;
+    outline: none;
+    background: white !important;
+    background-color: white !important;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+.custom-input:focus + .floating-label,
+  .has-value + .floating-label {
+    top: -8px;
+    font-size: 12px;
+    color: #111111;
+  }
+.custom-select-box1 {
+   
+     width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: none;
+    /* border-bottom: 1px solid #111111 ; */
+    outline: none;
+    background: white;
+    background-color: white;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+.custom-options li {
+    padding: 8px;
+    cursor: pointer;
+  }
+.custom-options li:hover {
+    background-color: #eee;
+  }
+.floating-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #0e0d0d;
+    transition: 0.2s;
+    background-color: white;
+    padding: 0 4px;
+    pointer-events: none;
+  }
+.floating-label.floated {
+    top: -8px;
+    font-size: 14px;
+    color: #0c0c0c;
+  }
+.floated {
+    top: -8px;
+    font-size: 12px;
+    color: #111111;
+  }
+  
+  input.custom-input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+    box-shadow: 0 0 0px 1000px white inset !important;
+    background-color: transparent !important;
+    color: #000 !important;
+  }
+  input[type="date"].custom-date-input::-webkit-datetime-edit-placeholder {
+    color: transparent;
+  }
+  
+  input[type="date"].custom-date-input {
+    color: #000;
+  }
+
+.border1{
+  border-bottom: 1px solid;
+  width: 46%;
+  margin-left: 2%;
+}
+
+
+
+
+
+
